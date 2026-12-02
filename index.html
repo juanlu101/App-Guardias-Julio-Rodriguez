@@ -134,10 +134,6 @@
   .campo-lab small { color: var(--muted); font-weight: 500; }
   .ayuda { display: block; color: var(--muted); font-size: .8rem; margin-top: 6px; }
   .dias { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .dia-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .88rem; padding: 6px 6px 6px 12px; border-radius: 999px; }
-  .dia-chip button { border: 0; background: rgba(13,115,119,.12); color: var(--accent); width: 22px; height: 22px; border-radius: 50%; line-height: 1; font-size: .9rem; display: grid; place-items: center; }
-  .dia-add { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1.5px dashed #c9d6d8; background: #fff; color: var(--accent); font-weight: 700; font-size: .86rem; padding: 6px 12px; border-radius: 999px; }
-  .dia-add input { position: absolute; inset: 0; opacity: 0; margin: 0; padding: 0; cursor: pointer; }
   .horas-sel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .hora-btn { border: 1.5px solid var(--line); background: var(--field); border-radius: 12px; padding: 8px 4px; text-align: center; color: var(--ink); transition: all .12s; }
   .hora-btn b { display: block; font-size: 1.05rem; font-weight: 800; }
@@ -355,17 +351,12 @@
   <form id="formAdd" novalidate>
     <div class="dlg-head">
       <h2 id="addTitulo">Dejar material para la guardia</h2>
-      <p id="addContexto">Elige los días y las horas en que vas a faltar.</p>
+      <p id="addContexto"></p>
     </div>
     <div class="dlg-body">
       <div class="grid2">
         <label>Tu nombre <input name="docente" maxlength="80" placeholder="Nombre y apellidos" autocomplete="name"></label>
         <label>Materia <input name="materia" maxlength="60" list="listaMaterias" placeholder="Ej. Matemáticas"></label>
-      </div>
-      <div class="campo" id="campoDias">
-        <span class="campo-lab">¿Qué días faltas?</span>
-        <div class="dias" id="addDias"></div>
-        <small class="ayuda" id="ayudaDias"></small>
       </div>
       <div class="campo">
         <span class="campo-lab" id="labHoras">¿A qué horas? <small>(puedes marcar varias)</small></span>
@@ -687,10 +678,9 @@ $('#horas').addEventListener('click', e => {
   if (ver) abrirVer(ver.dataset.ver);
 });
 
-// ------- Dejar / editar material (varias horas y varios días) -------
+// ------- Dejar / editar material (una o varias horas del día elegido) -------
 const BORRADOR_G = 'borradorGuardia';
 let fa = null; // estado del formulario: { modo, editId, dias, horas:Set, bloques:{ses:{grupo,aula,tareas}} }
-const fechaCorta = iso => { const s = fechaDe(iso).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s[0].toUpperCase() + s.slice(1); };
 
 function hayTexto(st) {
   return !!st && Object.values(st.bloques || {}).some(b => (b.grupo || b.aula || b.tareas || '').trim());
@@ -707,21 +697,12 @@ function guardarBorrador() {
   if (!fa || fa.modo !== 'nuevo') return;
   leerFormAdd();
   if (!hayTexto(fa)) { store.del(BORRADOR_G); $('#addBorradorInfo').hidden = true; return; }
-  store.set(BORRADOR_G, JSON.stringify({ dias: fa.dias, horas: [...fa.horas], bloques: fa.bloques }));
+  store.set(BORRADOR_G, JSON.stringify({ horas: [...fa.horas], bloques: fa.bloques }));
   $('#addBorradorInfo').hidden = false;
 }
 
 function pintarAdd() {
   const edit = fa.modo === 'editar';
-  // días
-  $('#campoDias').hidden = edit;
-  if (!edit) {
-    $('#addDias').innerHTML = fa.dias.map(d => `<span class="dia-chip">${fechaCorta(d)}${fa.dias.length > 1 ? `<button type="button" data-quitar-dia="${d}" aria-label="Quitar día">×</button>` : ''}</span>`).join('')
-      + `<button type="button" class="dia-add" id="diaSiguiente">+ Día siguiente</button>`
-      + `<label class="dia-add" style="margin:0">📅 Otro día<input type="date" id="diaOtro" aria-label="Añadir otro día"></label>`;
-    $('#ayudaDias').textContent = fa.dias.length > 1
-      ? `Se guardará el mismo material en los ${fa.dias.length} días.` : 'Si faltas varios días seguidos, añádelos aquí.';
-  }
   // horas
   $('#labHoras').innerHTML = edit ? 'Hora' : '¿A qué horas? <small>(puedes marcar varias)</small>';
   $('#addHoras').innerHTML = SESIONES.map(s => `<button type="button" class="hora-btn ${fa.horas.has(s.id) ? 'on' : ''}" data-hora="${s.id}" aria-pressed="${fa.horas.has(s.id)}">
@@ -743,7 +724,7 @@ function pintarAdd() {
     </div>`;
   }).join('') || '<p class="vacio">Marca al menos una hora.</p>';
   // botón guardar
-  const n = fa.dias.length * fa.horas.size;
+  const n = fa.horas.size;
   $('#btnAddGuardar').textContent = edit ? 'Guardar cambios' : (n > 1 ? `Guardar material (${n} horas)` : 'Guardar material');
 }
 
@@ -753,8 +734,6 @@ function abrirAdd(idSesion) {
   try { previo = JSON.parse(store.get(BORRADOR_G) || 'null'); } catch (e) {}
   fa = { modo: 'nuevo', dias: [fechaActual], horas: new Set([idSesion]), bloques: {} };
   if (hayTexto(previo)) { // recuperar borrador
-    const dias = (previo.dias || []).filter(d => d >= hoyISO() && esLectivo(d));
-    fa.dias = dias.length ? dias : [fechaActual];
     fa.horas = new Set([...(previo.horas || []), idSesion]);
     fa.bloques = previo.bloques || {};
     toast('Se ha recuperado lo que estabas escribiendo');
@@ -762,7 +741,7 @@ function abrirAdd(idSesion) {
   f.docente.value = store.get('docente') || '';
   f.materia.value = store.get('materia') || '';
   $('#addTitulo').textContent = 'Dejar material para la guardia';
-  $('#addContexto').textContent = 'Elige los días y las horas en que vas a faltar.';
+  $('#addContexto').textContent = `${largo(fechaActual)} · Marca las horas en que vas a faltar.`;
   $('#addBorradorInfo').hidden = !hayTexto(previo);
   pintarAdd();
   $('#dlgAdd').showModal();
@@ -783,15 +762,6 @@ function abrirEditar(g) {
 }
 
 $('#formAdd').addEventListener('input', guardarBorrador);
-$('#formAdd').addEventListener('change', e => {
-  if (e.target.id !== 'diaOtro' || !e.target.value) return;
-  const d = e.target.value;
-  if (!esLectivo(d)) return toast('Solo se pueden elegir días de lunes a viernes.', true);
-  if (d < hoyISO() && !confirm('Ese día ya ha pasado. ¿Añadirlo igualmente?')) return;
-  leerFormAdd();
-  if (!fa.dias.includes(d)) fa.dias = [...fa.dias, d].sort();
-  pintarAdd(); guardarBorrador();
-});
 $('#formAdd').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.hora) {
@@ -805,13 +775,6 @@ $('#formAdd').addEventListener('click', e => {
       if ((b.grupo || b.aula || b.tareas || '').trim() && !confirm(`¿Quitar la ${sesion(id).nombre} hora y lo que has escrito en ella?`)) return;
       fa.horas.delete(id); delete fa.bloques[id];
     } else fa.horas.add(id);
-    pintarAdd(); guardarBorrador();
-  } else if (t.dataset.quitarDia) {
-    leerFormAdd(); fa.dias = fa.dias.filter(d => d !== t.dataset.quitarDia); pintarAdd(); guardarBorrador();
-  } else if (t.id === 'diaSiguiente') {
-    leerFormAdd();
-    const sig = moverDiaLectivo(fa.dias[fa.dias.length - 1], 1);
-    if (!fa.dias.includes(sig)) fa.dias.push(sig);
     pintarAdd(); guardarBorrador();
   } else if (t.dataset.copiar) {
     leerFormAdd();
@@ -842,7 +805,6 @@ $('#formAdd').addEventListener('submit', async e => {
   const docente = fa.docente.trim(), materia = fa.materia.trim();
   if (!docente) { toast('Falta tu nombre.', true); return f.docente.focus(); }
   if (!materia) { toast('Falta la materia.', true); return f.materia.focus(); }
-  if (!fa.dias.length) return toast('Elige al menos un día.', true);
   if (!fa.horas.size) return toast('Marca al menos una hora.', true);
   for (const s of SESIONES.filter(s => fa.horas.has(s.id))) {
     const b = fa.bloques[s.id] || {};
@@ -868,8 +830,8 @@ $('#formAdd').addEventListener('submit', async e => {
       }));
       await api('addGuardias', { docente, materia, items });
       store.del(BORRADOR_G);
-      const h = fa.horas.size, d = fa.dias.length;
-      toast(`✓ Guardado: ${h} ${h === 1 ? 'hora' : 'horas'}${d > 1 ? ` en ${d} días` : ''}`);
+      const h = fa.horas.size;
+      toast(`✓ Guardado: ${h} ${h === 1 ? 'hora' : 'horas'}`);
     }
     store.set('docente', docente); store.set('materia', materia);
     $('#dlgAdd').close();

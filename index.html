@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardias · IES Julio Rodríguez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef3f3; --card: #fff; --ink: #14232b; --muted: #5f6f7a; --line: #e2e9eb; --field: #f7fafa;
+    --accent: #0d7377; --accent-dark: #0a5a5e; --accent-2: #17a398; --accent-soft: #e0f2f1;
+    --danger: #c0392b; --danger-soft: #fdecea; --warn: #8a5a00; --warn-soft: #fff4dc;
+    --r: 18px;
+    --sh-sm: 0 1px 2px rgba(15,45,52,.06), 0 4px 14px rgba(15,45,52,.05);
+    --sh-md: 0 2px 4px rgba(15,45,52,.06), 0 12px 28px rgba(15,45,52,.10);
+    --grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; cursor: pointer; }
+  svg.i { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex: none; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* ---------- Cabecera ---------- */
+  header.top { color: #fff; position: relative; overflow: hidden;
+    background: radial-gradient(900px 260px at 90% -40%, rgba(255,255,255,.20), transparent 60%),
+                radial-gradient(500px 200px at -5% 120%, rgba(23,163,152,.55), transparent 70%),
+                linear-gradient(135deg, #08484c 0%, #0d7377 55%, #12918b 100%); }
+  header.top .wrap { padding-top: 18px; padding-bottom: 18px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo { width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+  header.top h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
+  header.top p { margin: 1px 0 0; font-size: .85rem; opacity: .85; }
+  .admin-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 700; transition: background .15s; }
+  .admin-btn:hover { background: rgba(255,255,255,.26); }
+  .admin-btn.on { background: #fff; color: var(--accent); border-color: #fff; }
+  nav.tabs { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 16px; background: rgba(0,0,0,.18); }
+  nav.tabs button { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,.9); border: 0;
+    padding: 10px 20px; font-weight: 700; font-size: .98rem; border-radius: 12px; transition: background .15s, color .15s; }
+  nav.tabs button:hover { background: rgba(255,255,255,.1); }
+  nav.tabs button.active { background: #fff; color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .banner { background: var(--warn-soft); color: var(--warn); padding: 8px 14px; font-size: .85rem; text-align: center; }
+
+  /* ---------- Barra de fecha ---------- */
+  .datebar { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; background: var(--card); border-radius: 22px; padding: 10px; box-shadow: var(--sh-sm); }
+  .datebar .arrow { width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--accent-soft); color: var(--accent); flex: none; display: grid; place-items: center; transition: background .15s, transform .1s; }
+  .datebar .arrow:hover { background: #cdeae8; } .datebar .arrow:active { transform: scale(.95); }
+  .datebar .arrow svg { width: 22px; height: 22px; }
+  .datebar .fecha { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; padding: 4px; border-radius: 14px; transition: background .15s; }
+  .datebar .fecha:hover { background: var(--field); }
+  .cal { width: 52px; flex: none; border-radius: 12px; overflow: hidden; text-align: center; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(15,45,52,.08); }
+  .cal span { display: block; background: var(--grad); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .08em; padding: 3px 0; }
+  .cal b { display: block; font-size: 1.45rem; line-height: 1.35; font-weight: 800; }
+  .fecha-txt strong { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
+  .fecha-txt small { color: var(--muted); font-size: .82rem; }
+  .datebar .fecha input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+  .subbar { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chipbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; box-shadow: var(--sh-sm); transition: transform .1s, box-shadow .15s; }
+  .chipbtn:hover { box-shadow: var(--sh-md); }
+  .chipbtn:active { transform: scale(.97); }
+  .chipbtn svg { color: var(--accent); }
+  .chipbtn.primary { background: var(--grad); color: #fff; border-color: transparent; }
+  .chipbtn.primary svg { color: #fff; }
+  .chipbtn:disabled { opacity: .6; cursor: wait; }
+  .resumen { text-align: center; font-size: .92rem; color: var(--muted); margin: 0 0 16px; }
+  .resumen b { color: var(--accent); font-weight: 800; }
+
+  /* ---------- Horas ---------- */
+  .hora { display: grid; grid-template-columns: 104px 1fr; gap: 16px; background: var(--card); border-radius: var(--r); padding: 16px; margin-bottom: 12px; box-shadow: var(--sh-sm); position: relative; }
+  .hora.actual { box-shadow: 0 0 0 2px var(--accent), 0 8px 24px rgba(13,115,119,.18); }
+  .hora-lab { display: flex; flex-direction: column; align-items: flex-start; }
+  .hora-lab b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; font-size: 1.45rem; font-weight: 800; background: var(--grad); color: #fff; box-shadow: 0 4px 12px rgba(13,115,119,.25); }
+  .hora.vacia .hora-lab b { background: #eef2f3; color: #8a98a2; box-shadow: none; }
+  .hora-lab span { display: block; font-size: .8rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .hora-lab em { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-style: normal; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .hora-lab em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); animation: pulso 1.6s infinite; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(23,163,152,.6); } 70% { box-shadow: 0 0 0 7px rgba(23,163,152,0); } 100% { box-shadow: 0 0 0 0 rgba(23,163,152,0); } }
+  .hora-body { min-width: 0; }
+  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .mat { position: relative; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 12px 12px 16px; color: var(--ink);
+    display: flex; gap: 12px; align-items: flex-start; overflow: hidden; transition: transform .12s, box-shadow .15s, border-color .15s; }
+  .mat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+  .mat:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: transparent; }
+  .mat-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg2); color: var(--c); font-weight: 800; font-size: .9rem; }
+  .mat-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .mat-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .mat-nom { font-weight: 800; font-size: 1.02rem; color: var(--c); }
+  .mat-doc { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .mat-info { font-weight: 700; font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mat-info span { background: var(--field); border: 1px solid var(--line); padding: 1px 8px; border-radius: 6px; }
+  .mat-txt { font-size: .86rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  .mat-ver { font-size: .78rem; color: var(--c); font-weight: 800; margin-top: 2px; }
+  .sin { margin: 2px 0 10px; color: #8a98a2; font-size: .92rem; font-weight: 500; }
+  .add { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #c9d6d8; background: var(--field); color: var(--accent); font-weight: 700; font-size: .92rem;
+    padding: 11px; border-radius: 12px; transition: background .15s, border-color .15s; }
+  .add:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .recreo { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .82rem; font-weight: 700; margin: 6px 4px 18px; letter-spacing: .03em; }
+  .recreo::before, .recreo::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #c9d6d8 0 6px, transparent 6px 12px); }
+  .recreo span { background: #fff; border-radius: 999px; padding: 5px 14px; box-shadow: var(--sh-sm); }
+  .finde { background: var(--card); border-radius: var(--r); padding: 36px 20px; text-align: center; color: var(--muted); box-shadow: var(--sh-sm); }
+  .finde .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+
+  /* ---------- Tarjetas y formularios ---------- */
+  .card { background: var(--card); border-radius: var(--r); padding: 20px; margin: 16px 0; box-shadow: var(--sh-sm); }
+  .card h2 { font-size: 1.12rem; margin: 0 0 14px; font-weight: 800; letter-spacing: -.01em; }
+  .muted { color: var(--muted); }
+  label { display: block; font-size: .86rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+  input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-weight: 500; color: var(--ink); background: var(--field); transition: border-color .15s, box-shadow .15s, background .15s; }
+  input::placeholder, textarea::placeholder { color: #9aa7b0; }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
+  .grid2 { display: grid; gap: 0 14px; grid-template-columns: 1fr 1fr; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: var(--grad); color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(13,115,119,.25); transition: transform .1s, box-shadow .15s, filter .15s; }
+  .btn:hover { filter: brightness(1.05); box-shadow: 0 6px 18px rgba(13,115,119,.3); }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .55; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+  .btn.ghost:hover { border-color: #c9d6d8; background: var(--field); }
+  .btn.danger { background: #fff; color: var(--danger); border: 1.5px solid #f3c9c4; box-shadow: none; }
+  .btn.danger:hover { background: var(--danger-soft); }
+  .btn.small { padding: 8px 14px; font-size: .86rem; border-radius: 10px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* ---------- Formulario de material ---------- */
+  .campo { margin-bottom: 16px; }
+  .campo-lab { display: block; font-size: .86rem; font-weight: 700; margin-bottom: 8px; }
+  .campo-lab small { color: var(--muted); font-weight: 500; }
+  .ayuda { display: block; color: var(--muted); font-size: .8rem; margin-top: 6px; }
+  .dias { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .dia-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .88rem; padding: 6px 6px 6px 12px; border-radius: 999px; }
+  .dia-chip button { border: 0; background: rgba(13,115,119,.12); color: var(--accent); width: 22px; height: 22px; border-radius: 50%; line-height: 1; font-size: .9rem; display: grid; place-items: center; }
+  .dia-add { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1.5px dashed #c9d6d8; background: #fff; color: var(--accent); font-weight: 700; font-size: .86rem; padding: 6px 12px; border-radius: 999px; }
+  .dia-add input { position: absolute; inset: 0; opacity: 0; margin: 0; padding: 0; cursor: pointer; }
+  .horas-sel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .hora-btn { border: 1.5px solid var(--line); background: var(--field); border-radius: 12px; padding: 8px 4px; text-align: center; color: var(--ink); transition: all .12s; }
+  .hora-btn b { display: block; font-size: 1.05rem; font-weight: 800; }
+  .hora-btn small { display: block; font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .hora-btn.on { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 3px 10px rgba(13,115,119,.25); }
+  .hora-btn.on small { color: rgba(255,255,255,.85); }
+  .bloque { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 2px; margin-bottom: 12px; background: #fff; position: relative; overflow: hidden; }
+  .bloque::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad); }
+  .bloque-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .bloque-head b { font-weight: 800; }
+  .bloque-head span { color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .bloque-head .copiar { margin-left: auto; border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .8rem; padding: 2px 0; }
+  .bloque textarea { min-height: 100px; }
+  .borrador-info { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+  .link-edit { background: none; border: 0; color: var(--accent); font-size: .84rem; font-weight: 700; }
+
+  /* ---------- Expulsados ---------- */
+  .toolbar-exp { margin-top: 22px; background: var(--card); border-radius: 16px; padding: 10px 12px 10px 16px; box-shadow: var(--sh-sm); }
+  .alumno .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .alumno .persona { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; flex: none; box-shadow: 0 4px 12px rgba(13,115,119,.25); }
+  .alumno h3 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .alumno .periodo { font-size: .86rem; color: var(--muted); font-weight: 500; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: .82rem; }
+  .badge { font-size: .74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .badge.curso { background: #e3f5e6; color: #1b6b2c; }
+  .badge.prox { background: var(--warn-soft); color: var(--warn); }
+  .badge.fin { background: #eceff2; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg2); color: var(--c); font-weight: 700; font-size: .84rem; padding: 5px 11px; border-radius: 999px; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  details { margin-bottom: 6px; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: .9rem; margin-bottom: 10px; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "›"; font-size: 1.2rem; line-height: 1; transition: transform .15s; display: inline-block; }
+  details[open] summary::before { transform: rotate(90deg); }
+  .tarea { position: relative; background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 18px; margin-bottom: 8px; overflow: hidden; }
+  .tarea::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+  .tarea .t-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .9rem; }
+  .tarea .t-head b { color: var(--c); font-weight: 800; }
+  .tarea p { margin: 4px 0 0; white-space: pre-wrap; }
+  .link-del { margin-left: auto; background: none; border: 0; color: var(--danger); font-size: .84rem; font-weight: 700; }
+  .vacio { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--field); color: var(--muted); font-size: .92rem; }
+  .check { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); margin: 0; }
+  .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lista-admin { list-style: none; margin: 0; padding: 0; }
+  .lista-admin li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .lista-admin li:last-child { border-bottom: 0; }
+
+  /* ---------- Admin ---------- */
+  #adminLogin { max-width: 440px; margin: 40px auto; text-align: center; padding: 28px; }
+  #adminLogin .lock { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 12px; background: var(--accent-soft); color: var(--accent); }
+  #adminLogin .lock svg { width: 28px; height: 28px; }
+  #adminLogin form { text-align: left; }
+  #adminLogin .btn { width: 100%; }
+  .admin-ok { background: linear-gradient(135deg, #e6f6f4, #f4fbfa); border: 1px solid #cdeae6; }
+
+  /* ---------- Diálogos ---------- */
+  dialog { border: 0; border-radius: 24px; padding: 0; width: min(560px, 94vw); max-height: 92vh; box-shadow: 0 24px 60px rgba(8,40,45,.3); color: var(--ink); }
+  dialog[open] { animation: aparecer .22s ease-out; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  dialog::backdrop { background: rgba(10,30,35,.45); backdrop-filter: blur(3px); }
+  .dlg-head { padding: 20px 22px 16px; background: linear-gradient(180deg, var(--accent-soft), #fff); position: relative; }
+  .dlg-head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--grad); }
+  .dlg-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
+  .dlg-head p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; font-weight: 500; }
+  .dlg-body { padding: 8px 22px 22px; }
+  .detalle-txt { white-space: pre-wrap; font-size: 1.05rem; background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 14px 0; line-height: 1.55; }
+  .detalle-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+  .detalle-meta div { background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
+  .detalle-meta dt { color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .detalle-meta dd { margin: 0; font-weight: 700; }
+
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 12px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px; opacity: 0;
+    transition: opacity .2s, transform .2s; pointer-events: none; z-index: 10; max-width: 90vw; text-align: center; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: var(--danger); }
+
+  @media (max-width: 560px) {
+    header.top .wrap { padding-top: 14px; padding-bottom: 14px; }
+    .logo { width: 40px; height: 40px; border-radius: 12px; font-size: .95rem; }
+    header.top h1 { font-size: 1.12rem; }
+    header.top p { font-size: .78rem; }
+    .admin-btn .txt { display: none; }
+    .admin-btn { padding: 9px; }
+    nav.tabs { display: flex; margin-top: 14px; }
+    nav.tabs button { flex: 1; justify-content: center; padding: 10px 8px; }
+    .datebar { gap: 6px; padding: 8px; margin-top: 16px; }
+    .datebar .arrow { width: 42px; height: 42px; }
+    .fecha-txt strong { font-size: 1.08rem; }
+    .cal { width: 46px; } .cal b { font-size: 1.25rem; }
+    .datebar .fecha { gap: 10px; justify-content: flex-start; }
+    .hora { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+    .hora-lab { flex-direction: row; align-items: center; gap: 10px; }
+    .hora-lab b { width: 44px; height: 44px; font-size: 1.15rem; border-radius: 13px; }
+    .hora-lab span { margin: 0; font-size: .9rem; }
+    .hora-lab em { margin: 0 0 0 auto; }
+    .mats { grid-template-columns: 1fr; }
+    .grid2 { grid-template-columns: 1fr; }
+    .horas-sel { grid-template-columns: repeat(3, 1fr); }
+    .bloque .grid2 { grid-template-columns: 1fr 1fr; }
+    dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 24px 24px 0 0; max-height: 94vh; }
+    dialog[open] { animation: subir .25s ease-out; }
+    @keyframes subir { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media print {
+    header.top, .banner, .datebar .arrow, .subbar, .add, .sin { display: none !important; }
+    body { background: #fff; } .hora.vacia { display: none; } .hora, .datebar { box-shadow: none; border: 1px solid #ccc; }
+    .mat-txt { -webkit-line-clamp: unset; } .mat-ver { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <div class="logo" id="logo"></div>
+        <div>
+          <h1 id="nombreCentro"></h1>
+          <p>Guardias y tareas de alumnado expulsado</p>
+        </div>
+      </div>
+      <button type="button" class="admin-btn" id="btnAdminTop" aria-label="Administración"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Admin</span></button>
+    </div>
+    <nav class="tabs">
+      <button type="button" data-tab="guardias" class="active"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Guardias</button>
+      <button type="button" data-tab="expulsados"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Expulsados</button>
+    </nav>
+  </div>
+</header>
+<div class="banner" id="demoBanner" hidden>
+  Modo demostración: los datos solo se guardan en este navegador. Contraseña admin de prueba: <b>admin</b>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== PESTAÑA GUARDIAS ===================== -->
+  <section id="tab-guardias">
+    <div class="datebar">
+      <button type="button" class="arrow" id="diaPrev" aria-label="Día anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="fecha">
+        <div class="cal"><span id="calMes"></span><b id="calDia"></b></div>
+        <div class="fecha-txt">
+          <strong id="fechaTxt">—</strong>
+          <small>Toca para elegir otra fecha</small>
+        </div>
+        <input type="date" id="fechaInput" aria-label="Elegir fecha">
+      </div>
+      <button type="button" class="arrow" id="diaNext" aria-label="Día siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="subbar">
+      <button type="button" class="chipbtn" id="btnHoy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hoy</button>
+      <button type="button" class="chipbtn" id="btnRecargar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button>
+      <button type="button" class="chipbtn primary" id="btnPdfDia"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargar PDF</span></button>
+    </div>
+    <p class="resumen" id="resumen"></p>
+    <div id="horas"></div>
+  </section>
+
+  <!-- ===================== PESTAÑA EXPULSADOS ===================== -->
+  <section id="tab-expulsados" hidden>
+    <div class="row-between toolbar-exp">
+      <label class="check"><input type="checkbox" id="verTodos"> Ver también expulsiones finalizadas</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="chipbtn" id="btnRecargarExp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button>
+        <button type="button" class="chipbtn primary" id="btnPdfExp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargar PDF</span></button>
+      </div>
+    </div>
+    <div id="listaAlumnos"></div>
+  </section>
+
+  <!-- ===================== PESTAÑA ADMIN ===================== -->
+  <section id="tab-admin" hidden>
+    <div class="card" id="adminLogin">
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h2>Acceso de administración</h2>
+      <p class="muted" style="margin-top:0">Para jefatura de estudios: añadir y eliminar alumnado expulsado.</p>
+      <form id="formAdmin">
+        <label>Contraseña <input type="password" id="adminPw" autocomplete="current-password" required></label>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <div class="card row-between admin-ok">
+        <span>✅ Sesión de administración iniciada.</span>
+        <button type="button" class="btn ghost small" id="btnSalirAdmin">Salir</button>
+      </div>
+      <div class="card">
+        <h2>Añadir alumno/a expulsado</h2>
+        <form id="formAlumno" novalidate>
+          <div class="grid2">
+            <label>Alumno/a <input name="alumno" maxlength="100" placeholder="Nombre y apellidos"></label>
+            <label>Grupo <input name="grupo" maxlength="40" placeholder="Ej. 3º ESO B"></label>
+            <label>Desde <input type="date" name="fechaInicio"></label>
+            <label>Hasta <input type="date" name="fechaFin"></label>
+          </div>
+          <button type="submit" class="btn">Añadir alumno/a</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Alumnado registrado</h2>
+        <ul class="lista-admin" id="adminAlumnos"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Dejar / editar material de guardia -->
+<dialog id="dlgAdd">
+  <form id="formAdd" novalidate>
+    <div class="dlg-head">
+      <h2 id="addTitulo">Dejar material para la guardia</h2>
+      <p id="addContexto">Elige los días y las horas en que vas a faltar.</p>
+    </div>
+    <div class="dlg-body">
+      <div class="grid2">
+        <label>Tu nombre <input name="docente" maxlength="80" placeholder="Nombre y apellidos" autocomplete="name"></label>
+        <label>Materia <input name="materia" maxlength="60" list="listaMaterias" placeholder="Ej. Matemáticas"></label>
+      </div>
+      <div class="campo" id="campoDias">
+        <span class="campo-lab">¿Qué días faltas?</span>
+        <div class="dias" id="addDias"></div>
+        <small class="ayuda" id="ayudaDias"></small>
+      </div>
+      <div class="campo">
+        <span class="campo-lab" id="labHoras">¿A qué horas? <small>(puedes marcar varias)</small></span>
+        <div class="horas-sel" id="addHoras"></div>
+      </div>
+      <div id="addBloques"></div>
+      <div class="actions">
+        <button type="submit" class="btn" id="btnAddGuardar">Guardar material</button>
+        <button type="button" class="btn ghost" id="btnAddCancelar">Cancelar</button>
+      </div>
+      <p class="borrador-info" id="addBorradorInfo" hidden>✓ Borrador guardado en este dispositivo</p>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ver detalle de material -->
+<dialog id="dlgVer">
+  <div class="dlg-head">
+    <h2 id="verTitulo"></h2>
+    <p id="verSub"></p>
+  </div>
+  <div class="dlg-body">
+    <dl class="detalle-meta" id="verMeta"></dl>
+    <div class="detalle-txt" id="verTxt"></div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Cerrar</button>
+      <button type="button" class="btn ghost" id="verEditar" hidden>✎ Editar</button>
+      <button type="button" class="btn danger" id="verBorrar" hidden>Borrar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Tareas para alumno expulsado -->
+<dialog id="dlgTarea">
+  <form id="formTarea" novalidate>
+    <div class="dlg-head">
+      <h2 id="tTitulo">Añadir tareas</h2>
+      <p id="tAlumno"></p>
+    </div>
+    <div class="dlg-body">
+      <input type="hidden" name="alumnoId">
+      <input type="hidden" name="editId">
+      <label>Tu nombre <input name="docente" maxlength="80" placeholder="Nombre y apellidos"></label>
+      <label>Materia <input name="materia" maxlength="60" list="listaMaterias" placeholder="Ej. Lengua"></label>
+      <label>Tareas para hacer en casa
+        <textarea name="tareas" maxlength="5000" placeholder="Ejercicios, páginas, enlaces, cuándo y cómo entregarlo…"></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn" id="btnTareaGuardar">Guardar tareas</button>
+        <button type="button" class="btn ghost" id="btnTareaCancelar">Cancelar</button>
+      </div>
+      <p class="borrador-info" id="tBorradorInfo" hidden>✓ Borrador guardado en este dispositivo</p>
+    </div>
+  </form>
+</dialog>
+
+<!-- Clave del claustro -->
+<dialog id="dlgClave">
+  <form id="formClave">
+    <div class="dlg-head"><h2>Clave del claustro</h2><p>Solo se pide una vez en este dispositivo.</p></div>
+    <div class="dlg-body">
+      <label>Clave <input type="password" id="claveInput" required></label>
+      <button type="submit" class="btn">Continuar</button>
+    </div>
+  </form>
+</dialog>
+
+<datalist id="listaMaterias"></datalist>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ======================== CONFIGURACIÓN ======================== */
+// URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo demostración.
+const API_URL = 'https://script.google.com/macros/s/AKfycbxHNSW9GkYPvbZ6DkhjPT7jwG7tQMceZ2TFvwZTDiX_moTJ5nmTLc2j513Pyu6FKYZ-/exec';
+const NOMBRE_CENTRO = 'IES Julio Rodríguez';
+
+const SESIONES = [
+  { id: '1', nombre: '1ª', horario: '8:15 – 9:15',   ini: '08:15', fin: '09:15' },
+  { id: '2', nombre: '2ª', horario: '9:15 – 10:15',  ini: '09:15', fin: '10:15' },
+  { id: '3', nombre: '3ª', horario: '10:15 – 11:15', ini: '10:15', fin: '11:15' },
+  { id: '4', nombre: '4ª', horario: '11:45 – 12:45', ini: '11:45', fin: '12:45' },
+  { id: '5', nombre: '5ª', horario: '12:45 – 13:45', ini: '12:45', fin: '13:45' },
+  { id: '6', nombre: '6ª', horario: '13:45 – 14:45', ini: '13:45', fin: '14:45' }
+];
+const MATERIAS = ['Biología y Geología', 'Economía', 'Educación Física', 'Filosofía', 'Física y Química', 'Francés',
+  'Geografía e Historia', 'Inglés', 'Latín', 'Lengua Castellana', 'Matemáticas', 'Música', 'Plástica',
+  'Religión / Atención educativa', 'Tecnología', 'Digitalización', 'Tutoría'];
+const COLORES = [['#0b6e6e', '#e3f2f1'], ['#1f5fbf', '#e8effb'], ['#7a3fb5', '#f2eafa'], ['#b05400', '#fdf0e2'],
+  ['#2e7d32', '#e8f4e9'], ['#b3261e', '#fbe9e7'], ['#6d4c41', '#f3edea'], ['#ad1457', '#fbe8f1'], ['#00658f', '#e3f2f9']];
+
+/* ========================== UTILIDADES ========================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, '0');
+const isoDe = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fechaDe = iso => new Date(iso + 'T12:00:00');
+const hoyISO = () => isoDe(new Date());
+const esLectivo = iso => { const d = fechaDe(iso).getDay(); return d >= 1 && d <= 5; };
+const fmt = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+const largo = iso => { const s = fechaDe(iso).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); return s[0].toUpperCase() + s.slice(1); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sesion = id => SESIONES.find(s => s.id === String(id));
+const minutos = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+function iniciales(s) {
+  const p = String(s).trim().split(/\s+/).filter(w => w && !/^(de|del|la|las|los|el|y|e|\/)$/i.test(w));
+  if (!p.length) return '?';
+  return (p.length === 1 ? p[0].slice(0, 2) : p[0][0] + p[1][0]).toUpperCase();
+}
+const aulaTxt = a => /^aula/i.test(a) ? a : `Aula ${a}`;
+function colorDe(materia) {
+  let h = 0; for (const c of String(materia).toLowerCase().trim()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return COLORES[h % COLORES.length];
+}
+const estiloMateria = m => { const [c, bg] = colorDe(m); return `--c:${c};--bg2:${bg}`; };
+function moverDiaLectivo(iso, paso) {
+  const d = fechaDe(iso);
+  do { d.setDate(d.getDate() + paso); } while (d.getDay() === 0 || d.getDay() === 6);
+  return isoDe(d);
+}
+const proximoLectivo = () => esLectivo(hoyISO()) ? hoyISO() : moverDiaLectivo(hoyISO(), 1);
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let toastTimer;
+function toast(msg, err = false) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 3500);
+}
+
+/* ============================ API ============================== */
+let adminPw = null;
+
+async function api(action, payload = {}) {
+  const body = { action, ...payload, clave: store.get('claveClaustro') || '' };
+  if (adminPw && !body.password) body.password = adminPw;
+  let res;
+  if (!API_URL) res = mockApi(body);
+  else {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    res = await r.json();
+  }
+  if (!res.ok) {
+    if (res.code === 'CLAVE') { await pedirClave(); return api(action, payload); }
+    throw new Error(res.error || 'Error desconocido');
+  }
+  return res.data;
+}
+
+function pedirClave() {
+  return new Promise(resolve => {
+    store.del('claveClaustro');
+    $('#claveInput').value = '';
+    $('#formClave').onsubmit = e => { e.preventDefault(); store.set('claveClaustro', $('#claveInput').value); $('#dlgClave').close(); resolve(); };
+    if (!$('#dlgClave').open) $('#dlgClave').showModal();
+  });
+}
+
+/* ===================== MODO DEMOSTRACIÓN ======================= */
+function mockApi(req) {
+  const db = JSON.parse(store.get('demoDB2') || '{"guardias":[],"alumnos":[],"tareas":[]}');
+  const save = () => store.set('demoDB2', JSON.stringify(db));
+  const uid = () => Math.random().toString(36).slice(2, 10);
+  const ahora = () => { const d = new Date(); return `${isoDe(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const esAdmin = req.password === 'admin';
+  const admin = () => { if (!esAdmin) throw new Error('Contraseña de administración incorrecta.'); };
+  const txt = (v, c) => { const s = String(v || '').trim(); if (!s) throw new Error('Falta ' + c + '.'); return s; };
+  const pub = o => { const c = { ...o }; delete c.token; return c; };
+  const borrar = (lista, id) => {
+    const r = db[lista].find(x => x.id === id);
+    if (!r) throw new Error('Ese registro ya no existe.');
+    db[lista] = db[lista].filter(x => x.id !== id);
+  };
+  try {
+    let data;
+    switch (req.action) {
+      case 'checkAdmin': admin(); data = true; break;
+      case 'getGuardias': data = db.guardias.filter(g => g.fecha === req.fecha).map(pub); break;
+      case 'addGuardia': {
+        if (!esLectivo(req.fecha)) throw new Error('Solo se pueden registrar días de lunes a viernes.');
+        const r = { id: uid(), token: uid(), creado: ahora(), fecha: req.fecha, sesion: req.sesion, docente: txt(req.docente, 'tu nombre'),
+          materia: txt(req.materia, 'la materia'), grupo: txt(req.grupo, 'el grupo'), aula: txt(req.aula, 'el aula'), tareas: txt(req.tareas, 'el material') };
+        db.guardias.push(r); data = { id: r.id, token: r.token }; break;
+      }
+      case 'addGuardias': {
+        const docente = txt(req.docente, 'tu nombre'), materia = txt(req.materia, 'la materia');
+        if (!req.items || !req.items.length) throw new Error('Elige al menos un día y una hora.');
+        data = req.items.map(it => {
+          if (!esLectivo(it.fecha)) throw new Error('Solo se pueden registrar días de lunes a viernes.');
+          const r = { id: uid(), token: uid(), creado: ahora(), fecha: it.fecha, sesion: it.sesion, docente, materia,
+            grupo: txt(it.grupo, 'el grupo'), aula: txt(it.aula, 'el aula'), tareas: txt(it.tareas, 'las tareas') };
+          db.guardias.push(r); return { id: r.id, token: r.token };
+        });
+        break;
+      }
+      case 'updateGuardia': case 'updateTareaExp': {
+        const lista = req.action === 'updateGuardia' ? 'guardias' : 'tareas';
+        const r = db[lista].find(x => x.id === req.id);
+        if (!r) throw new Error('Ese registro ya no existe.');
+        ['sesion', 'docente', 'materia', 'grupo', 'aula', 'tareas'].forEach(k => { if (req[k] !== undefined && (lista === 'guardias' || ['docente', 'materia', 'tareas'].includes(k))) r[k] = txt(req[k], k); });
+        data = true; break;
+      }
+      case 'deleteGuardia': borrar('guardias', req.id); data = true; break;
+      case 'getExpulsados': data = { alumnos: db.alumnos, tareas: db.tareas.map(pub) }; break;
+      case 'addAlumno':
+        admin();
+        if (req.fechaFin < req.fechaInicio) throw new Error('La fecha de fin no puede ser anterior a la de inicio.');
+        db.alumnos.push({ id: uid(), creado: ahora(), alumno: txt(req.alumno, 'el nombre del alumno/a'), grupo: txt(req.grupo, 'el grupo'),
+          fechaInicio: txt(req.fechaInicio, 'la fecha de inicio'), fechaFin: txt(req.fechaFin, 'la fecha de fin') });
+        data = true; break;
+      case 'deleteAlumno': admin(); db.alumnos = db.alumnos.filter(a => a.id !== req.id); db.tareas = db.tareas.filter(t => t.alumnoId !== req.id); data = true; break;
+      case 'addTareaExp': {
+        const a = db.alumnos.find(x => x.id === req.alumnoId); if (!a) throw new Error('El alumno/a ya no existe.');
+        const r = { id: uid(), token: uid(), creado: ahora(), alumnoId: a.id, alumno: a.alumno, docente: txt(req.docente, 'tu nombre'),
+          materia: txt(req.materia, 'la materia'), tareas: txt(req.tareas, 'las tareas') };
+        db.tareas.push(r); data = { id: r.id, token: r.token }; break;
+      }
+      case 'deleteTareaExp': borrar('tareas', req.id); data = true; break;
+      default: throw new Error('Acción no válida.');
+    }
+    save();
+    return { ok: true, data: JSON.parse(JSON.stringify(data)) };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+
+/* ========================= NAVEGACIÓN ========================== */
+let tabActual = 'guardias';
+$$('nav.tabs button').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
+$('#btnAdminTop').addEventListener('click', () => irA(tabActual === 'admin' ? 'guardias' : 'admin'));
+function irA(tab) {
+  tabActual = tab;
+  $$('nav.tabs button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+  $('#btnAdminTop').classList.toggle('on', tab === 'admin');
+  ['guardias', 'expulsados', 'admin'].forEach(t => $('#tab-' + t).hidden = t !== tab);
+  if (tab === 'guardias') cargarDia();
+  if (tab === 'expulsados') cargarExpulsados();
+  if (tab === 'admin') renderAdmin();
+}
+$$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+/* =================== GUARDIAS: VISTA DEL DÍA =================== */
+let fechaActual = proximoLectivo();
+let guardias = [];
+
+function setFecha(iso) {
+  fechaActual = iso;
+  $('#fechaInput').value = iso;
+  $('#fechaTxt').textContent = largo(iso);
+  const fd = fechaDe(iso);
+  $('#calMes').textContent = fd.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '').toUpperCase();
+  $('#calDia').textContent = fd.getDate();
+  cargarDia();
+}
+
+async function cargarDia(silencioso = false) {
+  const horas = $('#horas');
+  if (!esLectivo(fechaActual)) {
+    $('#resumen').textContent = '';
+    horas.innerHTML = '<div class="finde"><span class="emoji">🌤️</span>Es fin de semana: no hay guardias.<br><br><button class="btn" id="irLunes">Ir al siguiente día lectivo</button></div>';
+    $('#irLunes').onclick = () => setFecha(moverDiaLectivo(fechaActual, 1));
+    return;
+  }
+  if (!silencioso) { guardias = []; renderDia(true); }
+  try {
+    guardias = await api('getGuardias', { fecha: fechaActual });
+    renderDia();
+  } catch (err) {
+    if (!silencioso) horas.innerHTML = `<div class="finde" style="color:var(--danger)">${esc(err.message)}</div>`;
+  }
+}
+
+function renderDia(cargando = false) {
+  const n = guardias.length;
+  const horasCon = new Set(guardias.map(g => String(g.sesion))).size;
+  $('#resumen').innerHTML = cargando ? 'Cargando…'
+    : n ? `<b>${n}</b> ${n === 1 ? 'material' : 'materiales'} en <b>${horasCon}</b> ${horasCon === 1 ? 'hora' : 'horas'}`
+    : 'Todavía no hay material para este día';
+
+  const esHoy = fechaActual === hoyISO();
+  const d = new Date(), ahora = d.getHours() * 60 + d.getMinutes();
+  let html = '';
+  for (const s of SESIONES) {
+    if (s.id === '4') html += '<div class="recreo"><span>☕ Recreo · 11:15 – 11:45</span></div>';
+    const items = guardias.filter(g => String(g.sesion) === s.id);
+    const actual = esHoy && ahora >= minutos(s.ini) && ahora < minutos(s.fin);
+    html += `<section class="hora ${actual ? 'actual' : ''} ${items.length ? '' : 'vacia'}">
+      <div class="hora-lab"><b>${s.nombre}</b><span>${s.horario}</span>${actual ? '<em>Ahora</em>' : ''}</div>
+      <div class="hora-body">
+        ${items.length ? `<div class="mats">${items.map(g => `
+          <button type="button" class="mat" style="${estiloMateria(g.materia)}" data-ver="${esc(g.id)}">
+            <span class="mat-ico">${esc(iniciales(g.materia || '?'))}</span>
+            <span class="mat-main">
+              <span class="mat-top"><span class="mat-nom">${esc(g.materia || 'Sin materia')}</span><span class="mat-doc">${esc(g.docente)}</span></span>
+              <span class="mat-info"><span>${esc(g.grupo)}</span><span>${esc(aulaTxt(g.aula))}</span></span>
+              <span class="mat-txt">${esc(g.tareas)}</span>
+              <span class="mat-ver">Ver material ›</span>
+            </span>
+          </button>`).join('')}</div>`
+          : `<p class="sin">${cargando ? '' : 'Sin material'}</p>`}
+        <button type="button" class="add" data-add="${s.id}"><span style="font-size:1.15rem;line-height:1">+</span> Dejar material para ${s.nombre} hora</button>
+      </div>
+    </section>`;
+  }
+  $('#horas').innerHTML = html;
+}
+
+$('#diaPrev').addEventListener('click', () => setFecha(moverDiaLectivo(fechaActual, -1)));
+$('#diaNext').addEventListener('click', () => setFecha(moverDiaLectivo(fechaActual, 1)));
+$('#btnHoy').addEventListener('click', () => setFecha(proximoLectivo()));
+$('#btnRecargar').addEventListener('click', () => cargarDia());
+$('#fechaInput').addEventListener('change', e => { if (e.target.value) setFecha(e.target.value); });
+
+$('#horas').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  const ver = e.target.closest('[data-ver]');
+  if (add) abrirAdd(add.dataset.add);
+  if (ver) abrirVer(ver.dataset.ver);
+});
+
+// ------- Dejar / editar material (varias horas y varios días) -------
+const BORRADOR_G = 'borradorGuardia';
+let fa = null; // estado del formulario: { modo, editId, dias, horas:Set, bloques:{ses:{grupo,aula,tareas}} }
+const fechaCorta = iso => { const s = fechaDe(iso).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s[0].toUpperCase() + s.slice(1); };
+
+function hayTexto(st) {
+  return !!st && Object.values(st.bloques || {}).some(b => (b.grupo || b.aula || b.tareas || '').trim());
+}
+function leerFormAdd() { // pasa lo escrito al estado
+  const f = $('#formAdd');
+  fa.docente = f.docente.value; fa.materia = f.materia.value;
+  $$('#addBloques .bloque').forEach(div => {
+    const b = fa.bloques[div.dataset.ses] || (fa.bloques[div.dataset.ses] = {});
+    $$('[data-k]', div).forEach(el => { b[el.dataset.k] = el.value; });
+  });
+}
+function guardarBorrador() {
+  if (!fa || fa.modo !== 'nuevo') return;
+  leerFormAdd();
+  if (!hayTexto(fa)) { store.del(BORRADOR_G); $('#addBorradorInfo').hidden = true; return; }
+  store.set(BORRADOR_G, JSON.stringify({ dias: fa.dias, horas: [...fa.horas], bloques: fa.bloques }));
+  $('#addBorradorInfo').hidden = false;
+}
+
+function pintarAdd() {
+  const edit = fa.modo === 'editar';
+  // días
+  $('#campoDias').hidden = edit;
+  if (!edit) {
+    $('#addDias').innerHTML = fa.dias.map(d => `<span class="dia-chip">${fechaCorta(d)}${fa.dias.length > 1 ? `<button type="button" data-quitar-dia="${d}" aria-label="Quitar día">×</button>` : ''}</span>`).join('')
+      + `<button type="button" class="dia-add" id="diaSiguiente">+ Día siguiente</button>`
+      + `<label class="dia-add" style="margin:0">📅 Otro día<input type="date" id="diaOtro" aria-label="Añadir otro día"></label>`;
+    $('#ayudaDias').textContent = fa.dias.length > 1
+      ? `Se guardará el mismo material en los ${fa.dias.length} días.` : 'Si faltas varios días seguidos, añádelos aquí.';
+  }
+  // horas
+  $('#labHoras').innerHTML = edit ? 'Hora' : '¿A qué horas? <small>(puedes marcar varias)</small>';
+  $('#addHoras').innerHTML = SESIONES.map(s => `<button type="button" class="hora-btn ${fa.horas.has(s.id) ? 'on' : ''}" data-hora="${s.id}" aria-pressed="${fa.horas.has(s.id)}">
+      <b>${s.nombre}</b><small>${s.horario.replace(/\s/g, '')}</small></button>`).join('');
+  // bloques (uno por hora marcada)
+  const sel = SESIONES.filter(s => fa.horas.has(s.id));
+  $('#addBloques').innerHTML = sel.map(s => {
+    const b = fa.bloques[s.id] || {};
+    return `<div class="bloque" data-ses="${s.id}">
+      <div class="bloque-head"><b>${s.nombre} hora</b><span>${s.horario}</span>
+        ${sel.length > 1 && !edit ? `<button type="button" class="copiar" data-copiar="${s.id}">Copiar tareas a las demás horas</button>` : ''}</div>
+      <div class="grid2">
+        <label>Grupo <input data-k="grupo" maxlength="40" placeholder="Ej. 2º ESO A" value="${esc(b.grupo || '')}"></label>
+        <label>Aula <input data-k="aula" maxlength="40" placeholder="Ej. 12" value="${esc(b.aula || '')}"></label>
+      </div>
+      <label>¿Qué tienen que hacer los alumnos?
+        <textarea data-k="tareas" maxlength="5000" placeholder="Ej.: Libro pág. 45, ejercicios 1 a 6. El material está en la mesa del profesor.">${esc(b.tareas || '')}</textarea>
+      </label>
+    </div>`;
+  }).join('') || '<p class="vacio">Marca al menos una hora.</p>';
+  // botón guardar
+  const n = fa.dias.length * fa.horas.size;
+  $('#btnAddGuardar').textContent = edit ? 'Guardar cambios' : (n > 1 ? `Guardar material (${n} horas)` : 'Guardar material');
+}
+
+function abrirAdd(idSesion) {
+  const f = $('#formAdd');
+  let previo = null;
+  try { previo = JSON.parse(store.get(BORRADOR_G) || 'null'); } catch (e) {}
+  fa = { modo: 'nuevo', dias: [fechaActual], horas: new Set([idSesion]), bloques: {} };
+  if (hayTexto(previo)) { // recuperar borrador
+    const dias = (previo.dias || []).filter(d => d >= hoyISO() && esLectivo(d));
+    fa.dias = dias.length ? dias : [fechaActual];
+    fa.horas = new Set([...(previo.horas || []), idSesion]);
+    fa.bloques = previo.bloques || {};
+    toast('Se ha recuperado lo que estabas escribiendo');
+  }
+  f.docente.value = store.get('docente') || '';
+  f.materia.value = store.get('materia') || '';
+  $('#addTitulo').textContent = 'Dejar material para la guardia';
+  $('#addContexto').textContent = 'Elige los días y las horas en que vas a faltar.';
+  $('#addBorradorInfo').hidden = !hayTexto(previo);
+  pintarAdd();
+  $('#dlgAdd').showModal();
+  const vacio = !f.docente.value ? f.docente : !f.materia.value ? f.materia : $('#addBloques [data-k=grupo]');
+  if (vacio && !hayTexto(previo)) vacio.focus();
+}
+
+function abrirEditar(g) {
+  const f = $('#formAdd');
+  fa = { modo: 'editar', editId: g.id, dias: [g.fecha || fechaActual], horas: new Set([String(g.sesion)]),
+    bloques: { [String(g.sesion)]: { grupo: g.grupo, aula: g.aula, tareas: g.tareas } } };
+  f.docente.value = g.docente; f.materia.value = g.materia;
+  $('#addTitulo').textContent = 'Editar material';
+  $('#addContexto').textContent = largo(g.fecha || fechaActual);
+  $('#addBorradorInfo').hidden = true;
+  pintarAdd();
+  $('#dlgAdd').showModal();
+}
+
+$('#formAdd').addEventListener('input', guardarBorrador);
+$('#formAdd').addEventListener('change', e => {
+  if (e.target.id !== 'diaOtro' || !e.target.value) return;
+  const d = e.target.value;
+  if (!esLectivo(d)) return toast('Solo se pueden elegir días de lunes a viernes.', true);
+  if (d < hoyISO() && !confirm('Ese día ya ha pasado. ¿Añadirlo igualmente?')) return;
+  leerFormAdd();
+  if (!fa.dias.includes(d)) fa.dias = [...fa.dias, d].sort();
+  pintarAdd(); guardarBorrador();
+});
+$('#formAdd').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.hora) {
+    leerFormAdd();
+    const id = t.dataset.hora;
+    if (fa.modo === 'editar') { // en edición se puede cambiar de hora, pero solo una
+      const anterior = [...fa.horas][0];
+      fa.bloques[id] = fa.bloques[anterior]; fa.horas = new Set([id]);
+    } else if (fa.horas.has(id)) {
+      const b = fa.bloques[id] || {};
+      if ((b.grupo || b.aula || b.tareas || '').trim() && !confirm(`¿Quitar la ${sesion(id).nombre} hora y lo que has escrito en ella?`)) return;
+      fa.horas.delete(id); delete fa.bloques[id];
+    } else fa.horas.add(id);
+    pintarAdd(); guardarBorrador();
+  } else if (t.dataset.quitarDia) {
+    leerFormAdd(); fa.dias = fa.dias.filter(d => d !== t.dataset.quitarDia); pintarAdd(); guardarBorrador();
+  } else if (t.id === 'diaSiguiente') {
+    leerFormAdd();
+    const sig = moverDiaLectivo(fa.dias[fa.dias.length - 1], 1);
+    if (!fa.dias.includes(sig)) fa.dias.push(sig);
+    pintarAdd(); guardarBorrador();
+  } else if (t.dataset.copiar) {
+    leerFormAdd();
+    const txt = (fa.bloques[t.dataset.copiar] || {}).tareas || '';
+    if (!txt.trim()) return toast('Escribe primero las tareas de esta hora.', true);
+    let n = 0;
+    fa.horas.forEach(id => {
+      if (id === t.dataset.copiar) return;
+      const b = fa.bloques[id] || (fa.bloques[id] = {});
+      if (!(b.tareas || '').trim()) { b.tareas = txt; n++; }
+    });
+    pintarAdd(); guardarBorrador();
+    toast(n ? `Tareas copiadas a ${n} ${n === 1 ? 'hora' : 'horas'}` : 'Las demás horas ya tienen tareas escritas.');
+  } else if (t.id === 'btnAddCancelar') {
+    leerFormAdd();
+    if (fa.modo === 'nuevo' && hayTexto(fa)) {
+      if (!confirm('¿Descartar lo que has escrito?')) return;
+      store.del(BORRADOR_G);
+    }
+    $('#dlgAdd').close();
+  }
+});
+
+$('#formAdd').addEventListener('submit', async e => {
+  e.preventDefault();
+  leerFormAdd();
+  const f = e.target;
+  const docente = fa.docente.trim(), materia = fa.materia.trim();
+  if (!docente) { toast('Falta tu nombre.', true); return f.docente.focus(); }
+  if (!materia) { toast('Falta la materia.', true); return f.materia.focus(); }
+  if (!fa.dias.length) return toast('Elige al menos un día.', true);
+  if (!fa.horas.size) return toast('Marca al menos una hora.', true);
+  for (const s of SESIONES.filter(s => fa.horas.has(s.id))) {
+    const b = fa.bloques[s.id] || {};
+    const falta = [['grupo', 'el grupo'], ['aula', 'el aula'], ['tareas', 'qué tienen que hacer']].find(([k]) => !(b[k] || '').trim());
+    if (falta) {
+      toast(`${s.nombre} hora: falta ${falta[1]}.`, true);
+      return $(`#addBloques .bloque[data-ses="${s.id}"] [data-k="${falta[0]}"]`).focus();
+    }
+  }
+  const btn = $('#btnAddGuardar'); const txtBtn = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  try {
+    if (fa.modo === 'editar') {
+      const id = [...fa.horas][0], b = fa.bloques[id];
+      await api('updateGuardia', { id: fa.editId, sesion: id, docente, materia,
+        grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: b.tareas.trim() });
+      toast('✓ Cambios guardados');
+    } else {
+      const items = [];
+      fa.dias.forEach(fecha => SESIONES.filter(s => fa.horas.has(s.id)).forEach(s => {
+        const b = fa.bloques[s.id];
+        items.push({ fecha, sesion: s.id, grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: b.tareas.trim() });
+      }));
+      await api('addGuardias', { docente, materia, items });
+      store.del(BORRADOR_G);
+      const h = fa.horas.size, d = fa.dias.length;
+      toast(`✓ Guardado: ${h} ${h === 1 ? 'hora' : 'horas'}${d > 1 ? ` en ${d} días` : ''}`);
+    }
+    store.set('docente', docente); store.set('materia', materia);
+    $('#dlgAdd').close();
+    cargarDia(true);
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; btn.textContent = txtBtn; }
+});
+
+// Ver detalle
+let verId = null;
+function abrirVer(id) {
+  const g = guardias.find(x => x.id === id); if (!g) return;
+  verId = id;
+  const s = sesion(g.sesion);
+  const [c] = colorDe(g.materia);
+  $('#verTitulo').textContent = g.materia || 'Sin materia';
+  $('#verTitulo').style.color = c;
+  $('#verSub').textContent = `${largo(fechaActual)} · ${s.nombre} hora (${s.horario})`;
+  $('#verMeta').innerHTML = [['Profesor/a', g.docente], ['Grupo', g.grupo], ['Aula', g.aula]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#verTxt').textContent = g.tareas;
+  $('#verBorrar').hidden = false; $('#verEditar').hidden = false;
+  $('#dlgVer').showModal();
+}
+$('#verEditar').addEventListener('click', () => {
+  const g = guardias.find(x => x.id === verId); if (!g) return;
+  $('#dlgVer').close(); abrirEditar(g);
+});
+$('#verBorrar').addEventListener('click', async () => {
+  if (!confirm('¿Borrar este material?')) return;
+  try {
+    await api('deleteGuardia', { id: verId });
+    $('#dlgVer').close(); toast('Material borrado.'); cargarDia(true);
+  } catch (err) { toast(err.message, true); }
+});
+
+// Actualización automática cada minuto (para el profesorado de guardia)
+setInterval(() => {
+  if (tabActual === 'guardias' && document.visibilityState === 'visible' && !$$('dialog').some(d => d.open)) cargarDia(true);
+}, 60000);
+
+/* ========================= EXPULSADOS ========================== */
+let expData = { alumnos: [], tareas: [] };
+
+async function cargarExpulsados() {
+  const cont = $('#listaAlumnos');
+  cont.innerHTML = '<p class="muted">Cargando…</p>';
+  try { expData = await api('getExpulsados'); renderExpulsados(); if (tabActual === 'admin') renderAdmin(); }
+  catch (err) { cont.innerHTML = `<p style="color:var(--danger)">${esc(err.message)}</p>`; }
+}
+
+function estado(a) {
+  const h = hoyISO();
+  if (a.fechaFin && a.fechaFin < h) return ['fin', 'Finalizada'];
+  if (a.fechaInicio > h) return ['prox', 'Próxima'];
+  return ['curso', 'En curso'];
+}
+
+function renderExpulsados() {
+  const cont = $('#listaAlumnos');
+  const todos = $('#verTodos').checked;
+  const lista = expData.alumnos.filter(a => todos || estado(a)[0] !== 'fin');
+  if (!lista.length) {
+    cont.innerHTML = `<div class="card muted">${todos ? 'No hay alumnado registrado.' : 'Ahora mismo no hay expulsiones en curso ni próximas.'}</div>`;
+    return;
+  }
+  cont.innerHTML = lista.map(a => {
+    const [cls, txt] = estado(a);
+    const tareas = expData.tareas.filter(t => t.alumnoId === a.id);
+    const materias = [...new Set(tareas.map(t => t.materia))];
+    return `<article class="card alumno">
+      <div class="head">
+        <div class="persona">
+          <div class="avatar">${esc(iniciales(a.alumno))}</div>
+          <div><h3>${esc(a.alumno)}</h3><div class="periodo">Del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}</div></div>
+        </div>
+        <span class="pill">${esc(a.grupo)}</span>
+        <span class="badge ${cls}">${txt}</span>
+      </div>
+      ${materias.length
+        ? `<div class="chips">${materias.map(m => `<span class="chip" style="${estiloMateria(m)}">${esc(m)}</span>`).join('')}</div>
+           <details><summary>Ver las tareas (${tareas.length})</summary>
+           ${tareas.map(t => `<div class="tarea" style="${estiloMateria(t.materia)}">
+              <div class="t-head"><b>${esc(t.materia)}</b><span class="muted">${esc(t.docente)}</span>
+                <span style="margin-left:auto;display:flex;gap:10px"><button class="link-edit" data-edit-tarea="${esc(t.id)}">✎ Editar</button><button class="link-del" style="margin:0" data-del-tarea="${esc(t.id)}">Borrar</button></span></div>
+              <p>${esc(t.tareas)}</p></div>`).join('')}
+           </details>`
+        : '<p class="vacio">Todavía ninguna materia ha dejado tareas.</p>'}
+      <div class="actions">
+        <button class="btn small" data-add-tarea="${esc(a.id)}">+ Añadir tareas de mi materia</button>
+        <button class="btn ghost small" data-pdf-alumno="${esc(a.id)}"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>PDF de este alumno/a</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+$('#verTodos').addEventListener('change', renderExpulsados);
+$('#btnRecargarExp').addEventListener('click', cargarExpulsados);
+
+$('#listaAlumnos').addEventListener('click', async e => {
+  const t = e.target.closest('button') || e.target;
+  if (t.dataset.addTarea || t.dataset.editTarea) {
+    const tarea = t.dataset.editTarea ? expData.tareas.find(x => x.id === t.dataset.editTarea) : null;
+    const a = expData.alumnos.find(x => x.id === (tarea ? tarea.alumnoId : t.dataset.addTarea));
+    const f = $('#formTarea');
+    f.reset();
+    f.alumnoId.value = a.id;
+    f.editId.value = tarea ? tarea.id : '';
+    $('#tTitulo').textContent = tarea ? 'Editar tareas' : 'Añadir tareas';
+    $('#tAlumno').textContent = `${a.alumno} · ${a.grupo} · del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}`;
+    let borrador = null;
+    if (!tarea) { try { borrador = JSON.parse(store.get('borradorTarea_' + a.id) || 'null'); } catch (e) {} }
+    f.docente.value = tarea ? tarea.docente : store.get('docente') || '';
+    f.materia.value = tarea ? tarea.materia : (borrador && borrador.materia) || store.get('materia') || '';
+    f.tareas.value = tarea ? tarea.tareas : (borrador && borrador.tareas) || '';
+    $('#tBorradorInfo').hidden = !borrador;
+    if (borrador) toast('Se ha recuperado lo que estabas escribiendo');
+    $('#btnTareaGuardar').textContent = tarea ? 'Guardar cambios' : 'Guardar tareas';
+    $('#dlgTarea').showModal();
+  } else if (t.dataset.pdfAlumno) {
+    pdfExpulsados([expData.alumnos.find(x => x.id === t.dataset.pdfAlumno)], t);
+  } else if (t.dataset.delTarea) {
+    if (!confirm('¿Borrar estas tareas?')) return;
+    try { await api('deleteTareaExp', { id: t.dataset.delTarea }); toast('Tareas borradas.'); cargarExpulsados(); }
+    catch (err) { toast(err.message, true); }
+  }
+});
+
+$('#formTarea').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const datos = { alumnoId: f.alumnoId.value, docente: f.docente.value.trim(), materia: f.materia.value.trim(), tareas: f.tareas.value.trim() };
+  if (!datos.docente || !datos.materia || !datos.tareas) return toast('Completa tu nombre, la materia y las tareas.', true);
+  const btn = $('#btnTareaGuardar'); btn.disabled = true;
+  try {
+    const editId = f.editId.value;
+    if (editId) {
+      await api('updateTareaExp', { ...datos, id: editId });
+    } else {
+      await api('addTareaExp', datos);
+      store.del('borradorTarea_' + datos.alumnoId);
+    }
+    store.set('docente', datos.docente); store.set('materia', datos.materia);
+    $('#dlgTarea').close(); toast(editId ? '✓ Cambios guardados' : '✓ Tareas guardadas'); cargarExpulsados();
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; }
+});
+
+// Borrador de tareas de expulsados
+$('#formTarea').addEventListener('input', () => {
+  const f = $('#formTarea');
+  if (f.editId.value) return;
+  const clave = 'borradorTarea_' + f.alumnoId.value;
+  if (f.tareas.value.trim()) { store.set(clave, JSON.stringify({ materia: f.materia.value, tareas: f.tareas.value })); $('#tBorradorInfo').hidden = false; }
+  else { store.del(clave); $('#tBorradorInfo').hidden = true; }
+});
+$('#btnTareaCancelar').addEventListener('click', () => {
+  const f = $('#formTarea');
+  if (!f.editId.value && f.tareas.value.trim()) {
+    if (!confirm('¿Descartar lo que has escrito?')) return;
+    store.del('borradorTarea_' + f.alumnoId.value);
+  }
+  $('#dlgTarea').close();
+});
+
+/* ============================ PDF ============================== */
+const PDF_LIBS = [
+  'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js'
+];
+let pdfListo = null;
+function cargarPDF() {
+  if (!pdfListo) {
+    pdfListo = PDF_LIBS.reduce((p, src) => p.then(() => new Promise((ok, ko) => {
+      const sc = document.createElement('script');
+      sc.src = src; sc.onload = ok;
+      sc.onerror = () => ko(new Error('No se pudo cargar el generador de PDF. Comprueba la conexión a internet.'));
+      document.head.appendChild(sc);
+    })), Promise.resolve()).catch(e => { pdfListo = null; throw e; });
+  }
+  return pdfListo;
+}
+
+const C = { accent: [11, 110, 110], accentSoft: [226, 241, 240], ink: [27, 37, 48], muted: [91, 104, 118],
+  line: [214, 221, 228], bg: [243, 245, 247] };
+const ESTADO_PDF = { curso: [[27, 107, 44], [226, 244, 229]], prox: [[138, 90, 0], [255, 243, 214]], fin: [[91, 104, 118], [236, 239, 242]] };
+const M = 14; // margen lateral (mm)
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// Las fuentes estándar del PDF solo admiten Latin-1: se normalizan comillas, guiones y emojis.
+const pdfTxt = s => String(s ?? '').replace(/[“”«»]/g, '"').replace(/[‘’´]/g, "'").replace(/[–—]/g, '-')
+  .replace(/…/g, '...').replace(/[•·]/g, '·').replace(/\r/g, '').replace(/[^\t\n\x20-\x7E\xA0-\xFF]/g, '');
+const celda = v => (v && typeof v === 'object') ? { ...v, content: pdfTxt(v.content) } : pdfTxt(v);
+const largoAnio = iso => { const s = fechaDe(iso).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+function diasLectivos(ini, fin) {
+  let n = 0; const d = fechaDe(ini), f = fechaDe(fin);
+  while (d <= f) { if (d.getDay() % 6 !== 0) n++; d.setDate(d.getDate() + 1); }
+  return n;
+}
+
+function crearPDF(orientacion, titulo, derecha) {
+  const doc = new window.jspdf.jsPDF({ orientation: orientacion, unit: 'mm', format: 'a4' });
+  doc.setProperties({ title: `${titulo} - ${NOMBRE_CENTRO}`, author: NOMBRE_CENTRO, creator: NOMBRE_CENTRO });
+  const W = doc.internal.pageSize.getWidth();
+  doc.setFillColor(...C.accent); doc.rect(0, 0, W, 28, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+  doc.text(pdfTxt(NOMBRE_CENTRO).toUpperCase(), M, 10.5, { charSpace: 0.4 });
+  doc.setFontSize(19); doc.text(pdfTxt(titulo), M, 21);
+  if (derecha) { doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.text(pdfTxt(derecha), W - M, 21, { align: 'right' }); }
+  doc.__titulo = titulo;
+  return doc;
+}
+
+function cerrarPDF(doc, archivo) {
+  const n = doc.getNumberOfPages();
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  const d = new Date();
+  const generado = `Generado el ${fmt(isoDe(d))} a las ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i);
+    if (i > 1) { // cabecera reducida en páginas siguientes
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...C.accent);
+      doc.text(pdfTxt(NOMBRE_CENTRO).toUpperCase(), M, 10, { charSpace: 0.3 });
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(...C.muted);
+      doc.text(pdfTxt(doc.__titulo), W - M, 10, { align: 'right' });
+      doc.setDrawColor(...C.accent); doc.setLineWidth(0.6); doc.line(M, 13, W - M, 13);
+    }
+    doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.line(M, H - 12, W - M, H - 12);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...C.muted);
+    doc.text(pdfTxt(`${NOMBRE_CENTRO}  ·  ${generado}`), M, H - 7);
+    doc.text(`Página ${i} de ${n}`, W - M, H - 7, { align: 'right' });
+  }
+  doc.save(archivo);
+}
+
+function tablaBase() {
+  return {
+    theme: 'grid',
+    margin: { top: 19, bottom: 17, left: M, right: M },
+    styles: { font: 'helvetica', fontSize: 9.5, cellPadding: { top: 2.6, bottom: 2.6, left: 3.2, right: 3 },
+      textColor: C.ink, lineColor: C.line, lineWidth: 0.2, valign: 'top', overflow: 'linebreak' },
+    headStyles: { fillColor: C.ink, textColor: 255, fontStyle: 'bold', fontSize: 9, valign: 'middle', lineColor: C.ink },
+    rowPageBreak: 'avoid',
+    didDrawCell: d => { // barra de color de la materia
+      if (d.section === 'body' && d.cell.raw && d.cell.raw.barra) {
+        d.doc.setFillColor(...d.cell.raw.barra); d.doc.rect(d.cell.x, d.cell.y, 1.5, d.cell.height, 'F');
+      }
+    }
+  };
+}
+const celdaMateria = m => { const c = rgb(colorDe(m)[0]); return { content: m || 'Sin materia', barra: c, styles: { textColor: c, fontStyle: 'bold' } }; };
+
+async function conBoton(btn, fn) {
+  const html = btn.innerHTML; btn.disabled = true; btn.textContent = 'Generando PDF…';
+  try { await cargarPDF(); await fn(); }
+  catch (err) { console.error(err); toast(err.message || 'No se pudo generar el PDF.', true); }
+  finally { btn.disabled = false; btn.innerHTML = html; }
+}
+
+/* --- PDF del cuadrante de guardias --- */
+function pdfGuardias() {
+  if (!esLectivo(fechaActual)) return toast('Elige un día de lunes a viernes.', true);
+  conBoton($('#btnPdfDia'), async () => {
+    guardias = await api('getGuardias', { fecha: fechaActual });
+    renderDia();
+    const doc = crearPDF('landscape', 'Cuadrante de guardias', largoAnio(fechaActual));
+
+    // Un bloque de filas por hora (el recreo va unido a la 4ª hora)
+    const bloques = SESIONES.map(s => {
+      const filas = [];
+      if (s.id === '4') filas.push([{ content: 'RECREO   ·   11:15 - 11:45', colSpan: 6,
+        styles: { halign: 'center', fillColor: C.bg, textColor: C.muted, fontSize: 7.5, fontStyle: 'bold', cellPadding: 1.5 } }]);
+      const items = guardias.filter(g => String(g.sesion) === s.id);
+      const hora = { content: `${s.nombre} hora\n${s.horario}`, rowSpan: Math.max(items.length, 1),
+        styles: { fillColor: C.accentSoft, textColor: C.accent, fontStyle: 'bold', fontSize: 10 } };
+      if (!items.length) {
+        filas.push([hora, { content: 'Sin material registrado', colSpan: 5, styles: { textColor: C.muted, fontStyle: 'italic' } }].map(celda));
+      } else items.forEach((g, i) => {
+        const fila = [celdaMateria(g.materia), g.docente, g.grupo, aulaTxt(g.aula), g.tareas];
+        if (i === 0) fila.unshift(hora);
+        filas.push(fila.map(celda));
+      });
+      return filas;
+    });
+
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    const base = tablaBase();
+    const fijas = [30, 40, 40, 24, 31];
+    const opciones = {
+      ...base,
+      head: [['Hora', 'Materia', 'Profesor/a', 'Grupo', 'Aula', 'Tareas para el alumnado']],
+      styles: { ...base.styles, fontSize: 9.8, cellPadding: { top: 2.8, bottom: 2.8, left: 3.4, right: 3 } },
+      columnStyles: Object.fromEntries([...fijas, W - 2 * M - fijas.reduce((x, y) => x + y, 0)].map((w, i) => [i, { cellWidth: w }]))
+    };
+    const limite = H - base.margin.bottom;
+    const medir = filas => { // altura del bloque (con y sin cabecera) en un documento de prueba
+      const prueba = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      prueba.autoTable({ ...opciones, startY: 10, margin: { ...base.margin, top: 10 }, body: filas, showHead: 'firstPage' });
+      const conHead = prueba.getNumberOfPages() > 1 ? Infinity : prueba.lastAutoTable.finalY - 10;
+      const p2 = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      p2.autoTable({ ...opciones, startY: 10, margin: { ...base.margin, top: 10 }, body: filas, showHead: 'never' });
+      const sinHead = p2.getNumberOfPages() > 1 ? Infinity : p2.lastAutoTable.finalY - 10;
+      return { conHead, sinHead };
+    };
+
+    let y = 35, primera = true;
+    for (const filas of bloques) {
+      const { conHead, sinHead } = medir(filas);
+      let conCabecera = primera;
+      if (!primera && y + sinHead > limite && conHead !== Infinity) { // no cabe entera: pasa a la página siguiente
+        doc.addPage(); y = base.margin.top; conCabecera = true;
+      }
+      doc.autoTable({ ...opciones, startY: y, body: filas, showHead: conCabecera ? 'everyPage' : 'never' });
+      y = doc.lastAutoTable.finalY;
+      primera = false;
+    }
+    cerrarPDF(doc, `guardias_${fechaActual}.pdf`);
+  });
+}
+$('#btnPdfDia').addEventListener('click', pdfGuardias);
+
+/* --- PDF de expulsados --- */
+function seccionAlumno(doc, a, y) {
+  const W = doc.internal.pageSize.getWidth();
+  const [cls, est] = estado(a);
+  const tareas = expData.tareas.filter(t => t.alumnoId === a.id);
+  const nMat = new Set(tareas.map(t => t.materia)).size;
+
+  doc.setFillColor(...C.bg); doc.roundedRect(M, y, W - 2 * M, 24, 2, 2, 'F');
+  doc.setFillColor(...C.accent); doc.rect(M, y, 1.6, 24, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(...C.ink);
+  doc.text(pdfTxt(a.alumno), M + 6, y + 9.5);
+  // estado
+  const [fg, bg] = ESTADO_PDF[cls];
+  doc.setFontSize(8.5);
+  const pw = doc.getTextWidth(est) + 7;
+  doc.setFillColor(...bg); doc.roundedRect(W - M - 5 - pw, y + 4.6, pw, 6.4, 3.2, 3.2, 'F');
+  doc.setTextColor(...fg); doc.text(est, W - M - 5 - pw / 2, y + 9, { align: 'center' });
+  // datos
+  doc.setFontSize(9.5);
+  const campos = [['Grupo', a.grupo], ['Periodo', `del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)} (${diasLectivos(a.fechaInicio, a.fechaFin)} días lectivos)`],
+    ['Materias con tareas', String(nMat)]];
+  let x = M + 6;
+  campos.forEach(([k, v]) => {
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(...C.muted); doc.text(pdfTxt(k + ': '), x, y + 17.5);
+    x += doc.getTextWidth(pdfTxt(k + ': '));
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(...C.ink); doc.text(pdfTxt(v), x, y + 17.5);
+    x += doc.getTextWidth(pdfTxt(v)) + 8;
+  });
+  y += 30;
+
+  if (!tareas.length) {
+    doc.setFont('helvetica', 'italic'); doc.setFontSize(10); doc.setTextColor(...C.muted);
+    doc.text('Todavía no hay tareas registradas para este alumno/a.', M, y + 4);
+    return y + 14;
+  }
+  doc.autoTable({
+    ...tablaBase(), startY: y,
+    head: [['Materia', 'Profesor/a', 'Tareas']],
+    body: tareas.map(t => [celdaMateria(t.materia), t.docente, t.tareas].map(celda)),
+    columnStyles: { 0: { cellWidth: 40 }, 1: { cellWidth: 38 }, 2: { cellWidth: 'auto' } }
+  });
+  return doc.lastAutoTable.finalY + 12;
+}
+
+function pdfExpulsados(lista, btn) {
+  if (!lista.length) return toast('No hay alumnado que incluir en el PDF.', true);
+  conBoton(btn, async () => {
+    if (lista.length === 1) { // ficha individual (para entregar al alumno/familia)
+      const a = lista[0];
+      const doc = crearPDF('portrait', 'Tareas para casa', a.grupo);
+      seccionAlumno(doc, a, 36);
+      cerrarPDF(doc, `tareas_${slug(a.alumno)}.pdf`);
+      return;
+    }
+    const doc = crearPDF('portrait', 'Tareas de alumnado expulsado', `A ${fmt(hoyISO())}`);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...C.ink);
+    doc.text('Resumen', M, 40);
+    doc.autoTable({
+      ...tablaBase(), startY: 44,
+      head: [['Alumno/a', 'Grupo', 'Periodo', 'Estado', 'Materias con tareas']],
+      body: lista.map(a => {
+        const [cls, est] = estado(a);
+        const mats = [...new Set(expData.tareas.filter(t => t.alumnoId === a.id).map(t => t.materia))];
+        return [{ content: a.alumno, styles: { fontStyle: 'bold' } }, a.grupo,
+          `${fmt(a.fechaInicio)} - ${fmt(a.fechaFin)}`,
+          { content: est, styles: { textColor: ESTADO_PDF[cls][0], fontStyle: 'bold' } },
+          mats.length ? mats.join(', ') : { content: 'Ninguna', styles: { textColor: C.muted, fontStyle: 'italic' } }].map(celda);
+      }),
+      columnStyles: { 0: { cellWidth: 46 }, 1: { cellWidth: 22 }, 2: { cellWidth: 45 }, 3: { cellWidth: 22 }, 4: { cellWidth: 'auto' } }
+    });
+    lista.forEach(a => { doc.addPage(); seccionAlumno(doc, a, 20); });
+    cerrarPDF(doc, `tareas_expulsados_${hoyISO()}.pdf`);
+  });
+}
+$('#btnPdfExp').addEventListener('click', () => {
+  const todos = $('#verTodos').checked;
+  pdfExpulsados(expData.alumnos.filter(a => todos || estado(a)[0] !== 'fin'), $('#btnPdfExp'));
+});
+
+/* ============================ ADMIN ============================ */
+function setAdmin(pw) {
+  adminPw = pw;
+  try { pw ? sessionStorage.setItem('adminPw', pw) : sessionStorage.removeItem('adminPw'); } catch (e) {}
+  $('#btnAdminTop .txt').textContent = pw ? 'Admin ✓' : 'Admin';
+  renderAdmin();
+}
+
+async function renderAdmin() {
+  $('#adminLogin').hidden = !!adminPw;
+  $('#adminPanel').hidden = !adminPw;
+  if (!adminPw) return;
+  const ul = $('#adminAlumnos');
+  if (!expData.alumnos.length) { try { expData = await api('getExpulsados'); } catch (e) {} }
+  ul.innerHTML = expData.alumnos.length ? expData.alumnos.map(a => {
+    const [cls, txt] = estado(a);
+    return `<li><span><b>${esc(a.alumno)}</b> · ${esc(a.grupo)} <span class="badge ${cls}">${txt}</span><br>
+      <small class="muted">Del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}</small></span>
+      <button class="btn danger small" data-del-alumno="${esc(a.id)}">Eliminar</button></li>`;
+  }).join('') : '<li class="muted">No hay alumnado registrado.</li>';
+}
+
+$('#formAdmin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('#adminPw').value;
+  try { await api('checkAdmin', { password: pw }); $('#adminPw').value = ''; setAdmin(pw); toast('Sesión de administración iniciada.'); }
+  catch (err) { toast(err.message, true); }
+});
+$('#btnSalirAdmin').addEventListener('click', () => { setAdmin(null); toast('Has salido de administración.'); });
+
+$('#formAlumno').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const datos = { alumno: f.alumno.value.trim(), grupo: f.grupo.value.trim(), fechaInicio: f.fechaInicio.value, fechaFin: f.fechaFin.value };
+  if (!datos.alumno || !datos.grupo || !datos.fechaInicio || !datos.fechaFin) return toast('Completa todos los campos.', true);
+  if (datos.fechaFin < datos.fechaInicio) return toast('La fecha de fin no puede ser anterior a la de inicio.', true);
+  try {
+    await api('addAlumno', datos); f.reset(); toast('✓ Alumno/a añadido');
+    expData = await api('getExpulsados'); renderAdmin();
+  } catch (err) { toast(err.message, true); }
+});
+
+$('#adminAlumnos').addEventListener('click', async e => {
+  const id = e.target.dataset.delAlumno; if (!id) return;
+  const a = expData.alumnos.find(x => x.id === id);
+  if (!confirm(`¿Eliminar a ${a.alumno} y todas sus tareas?`)) return;
+  try { await api('deleteAlumno', { id }); toast('Alumno/a eliminado.'); expData = await api('getExpulsados'); renderAdmin(); }
+  catch (err) { toast(err.message, true); }
+});
+
+/* ============================ INICIO =========================== */
+(function init() {
+  $('#nombreCentro').textContent = NOMBRE_CENTRO;
+  $('#demoBanner').hidden = !!API_URL;
+  $('#listaMaterias').innerHTML = MATERIAS.map(m => `<option value="${esc(m)}">`).join('');
+  let pw = null; try { pw = sessionStorage.getItem('adminPw'); } catch (e) {}
+  if (pw) { adminPw = pw; $('#btnAdminTop .txt').textContent = 'Admin ✓'; }
+  $('#logo').textContent = iniciales(NOMBRE_CENTRO.replace(/^IES\s+/i, ''));
+  setFecha(proximoLectivo());
+})();
+</script>
+</body>
+</html>

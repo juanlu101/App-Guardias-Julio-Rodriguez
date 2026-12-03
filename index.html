@@ -36,15 +36,6 @@
     background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
   header.top h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
   header.top p { margin: 1px 0 0; font-size: .85rem; opacity: .85; }
-  .admin-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35);
-    border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 700; transition: background .15s; }
-  .admin-btn:hover { background: rgba(255,255,255,.26); }
-  .admin-btn.on { background: #fff; color: var(--accent); border-color: #fff; }
-  nav.tabs { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 16px; background: rgba(0,0,0,.18); }
-  nav.tabs button { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,.9); border: 0;
-    padding: 10px 20px; font-weight: 700; font-size: .98rem; border-radius: 12px; transition: background .15s, color .15s; }
-  nav.tabs button:hover { background: rgba(255,255,255,.1); }
-  nav.tabs button.active { background: #fff; color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   .banner { background: var(--warn-soft); color: var(--warn); padding: 8px 14px; font-size: .85rem; text-align: center; }
 
   /* ---------- Barra de fecha ---------- */
@@ -150,47 +141,32 @@
   .borrador-info { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
   .link-edit { background: none; border: 0; color: var(--accent); font-size: .84rem; font-weight: 700; }
 
-  /* ---------- Expulsados ---------- */
-  .toolbar-exp { margin-top: 22px; background: var(--card); border-radius: 16px; padding: 10px 12px 10px 16px; box-shadow: var(--sh-sm); }
-  .alumno .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .alumno .persona { display: flex; align-items: center; gap: 12px; margin-right: auto; }
-  .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; flex: none; box-shadow: 0 4px 12px rgba(13,115,119,.25); }
-  .alumno h3 { margin: 0; font-size: 1.12rem; font-weight: 800; }
-  .alumno .periodo { font-size: .86rem; color: var(--muted); font-weight: 500; }
-  .pill { background: var(--accent-soft); color: var(--accent); padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: .82rem; }
-  .badge { font-size: .74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
-  .badge.curso { background: #e3f5e6; color: #1b6b2c; }
-  .badge.prox { background: var(--warn-soft); color: var(--warn); }
-  .badge.fin { background: #eceff2; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg2); color: var(--c); font-weight: 700; font-size: .84rem; padding: 5px 11px; border-radius: 999px; }
-  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-  details { margin-bottom: 6px; }
-  details summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: .9rem; margin-bottom: 10px; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
-  details summary::-webkit-details-marker { display: none; }
-  details summary::before { content: "›"; font-size: 1.2rem; line-height: 1; transition: transform .15s; display: inline-block; }
-  details[open] summary::before { transform: rotate(90deg); }
-  .tarea { position: relative; background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 18px; margin-bottom: 8px; overflow: hidden; }
-  .tarea::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
-  .tarea .t-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .9rem; }
-  .tarea .t-head b { color: var(--c); font-weight: 800; }
-  .tarea p { margin: 4px 0 0; white-space: pre-wrap; }
-  .link-del { margin-left: auto; background: none; border: 0; color: var(--danger); font-size: .84rem; font-weight: 700; }
-  .vacio { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--field); color: var(--muted); font-size: .92rem; }
-  .check { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); margin: 0; }
-  .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .lista-admin { list-style: none; margin: 0; padding: 0; }
-  .lista-admin li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .lista-admin li:last-child { border-bottom: 0; }
+  /* ---------- Documentos adjuntos ---------- */
+  .adj { margin: -4px 0 14px; }
+  .adj-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .adj-item { display: flex; align-items: center; gap: 10px; background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px 7px 10px; font-size: .88rem; min-width: 0; }
+  .adj-item .ico { font-size: 1.15rem; flex: none; }
+  .adj-item .nom { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+  .adj-item .tam { color: var(--muted); font-size: .78rem; flex: none; }
+  .adj-item.subiendo { opacity: .75; }
+  .adj-item.subiendo .tam { color: var(--accent); font-weight: 700; }
+  .adj-item.error { border-color: #f3c9c4; background: var(--danger-soft); }
+  .adj-item.error .tam { color: var(--danger); font-weight: 700; }
+  .adj-item.error { flex-wrap: wrap; row-gap: 2px; }
+  .adj-item.error .quitar-adj { order: 2; }
+  .adj-item.error .tam { order: 3; flex-basis: 100%; padding-left: 28px; }
+  .adj-item .quitar-adj { border: 0; background: rgba(0,0,0,.06); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; flex: none; font-size: 1rem; line-height: 1; }
+  .adj-add { position: relative; display: inline-flex; align-items: center; gap: 6px; margin: 0; border: 1.5px dashed #c9d6d8; background: #fff; color: var(--accent); font-weight: 700; font-size: .88rem; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
+  .adj-add:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .adj-add input { position: absolute; inset: 0; opacity: 0; width: 100%; margin: 0; padding: 0; cursor: pointer; }
+  .adj-add.lleno { display: none; }
+  .mat-adj { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 800; color: var(--c); background: var(--bg2); padding: 1px 8px; border-radius: 999px; margin-left: auto; }
+  .ver-adj { display: flex; flex-direction: column; gap: 8px; margin: -4px 0 14px; }
+  .ver-adj h3 { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .ver-adj .adj-item { padding: 8px 8px 8px 12px; }
+  .ver-adj .btn { flex: none; }
 
-  /* ---------- Admin ---------- */
-  #adminLogin { max-width: 440px; margin: 40px auto; text-align: center; padding: 28px; }
-  #adminLogin .lock { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 12px; background: var(--accent-soft); color: var(--accent); }
-  #adminLogin .lock svg { width: 28px; height: 28px; }
-  #adminLogin form { text-align: left; }
-  #adminLogin .btn { width: 100%; }
-  .admin-ok { background: linear-gradient(135deg, #e6f6f4, #f4fbfa); border: 1px solid #cdeae6; }
+  .vacio { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--field); color: var(--muted); font-size: .92rem; }
 
   /* ---------- Diálogos ---------- */
   dialog { border: 0; border-radius: 24px; padding: 0; width: min(560px, 94vw); max-height: 92vh; box-shadow: 0 24px 60px rgba(8,40,45,.3); color: var(--ink); }
@@ -218,11 +194,7 @@
     .logo { width: 40px; height: 40px; border-radius: 12px; font-size: .95rem; }
     header.top h1 { font-size: 1.12rem; }
     header.top p { font-size: .78rem; }
-    .admin-btn .txt { display: none; }
-    .admin-btn { padding: 9px; }
-    nav.tabs { display: flex; margin-top: 14px; }
-    nav.tabs button { flex: 1; justify-content: center; padding: 10px 8px; }
-    .datebar { gap: 6px; padding: 8px; margin-top: 16px; }
+            .datebar { gap: 6px; padding: 8px; margin-top: 16px; }
     .datebar .arrow { width: 42px; height: 42px; }
     .fecha-txt strong { font-size: 1.08rem; }
     .cal { width: 46px; } .cal b { font-size: 1.25rem; }
@@ -257,24 +229,18 @@
         <div class="logo" id="logo"></div>
         <div>
           <h1 id="nombreCentro"></h1>
-          <p>Una tarea dejada, una guardia salvada</p>
+          <p>Tareas para las guardias</p>
         </div>
       </div>
-      <button type="button" class="admin-btn" id="btnAdminTop" aria-label="Administración"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Admin</span></button>
     </div>
-    <nav class="tabs">
-      <button type="button" data-tab="guardias" class="active"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Guardias</button>
-      <button type="button" data-tab="expulsados"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Expulsados</button>
-    </nav>
   </div>
 </header>
 <div class="banner" id="demoBanner" hidden>
-  Modo demostración: los datos solo se guardan en este navegador. Contraseña admin de prueba: <b>admin</b>
+  Modo demostración: los datos solo se guardan en este navegador (los documentos, solo hasta recargar).
 </div>
 
 <div class="wrap">
 
-  <!-- ===================== PESTAÑA GUARDIAS ===================== -->
   <section id="tab-guardias">
     <div class="datebar">
       <button type="button" class="arrow" id="diaPrev" aria-label="Día anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -297,53 +263,6 @@
     <div id="horas"></div>
   </section>
 
-  <!-- ===================== PESTAÑA EXPULSADOS ===================== -->
-  <section id="tab-expulsados" hidden>
-    <div class="row-between toolbar-exp">
-      <label class="check"><input type="checkbox" id="verTodos"> Ver también expulsiones finalizadas</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="chipbtn" id="btnRecargarExp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button>
-        <button type="button" class="chipbtn primary" id="btnPdfExp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargar PDF</span></button>
-      </div>
-    </div>
-    <div id="listaAlumnos"></div>
-  </section>
-
-  <!-- ===================== PESTAÑA ADMIN ===================== -->
-  <section id="tab-admin" hidden>
-    <div class="card" id="adminLogin">
-      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-      <h2>Acceso de administración</h2>
-      <p class="muted" style="margin-top:0">Para jefatura de estudios: añadir y eliminar alumnado expulsado.</p>
-      <form id="formAdmin">
-        <label>Contraseña <input type="password" id="adminPw" autocomplete="current-password" required></label>
-        <button type="submit" class="btn">Entrar</button>
-      </form>
-    </div>
-
-    <div id="adminPanel" hidden>
-      <div class="card row-between admin-ok">
-        <span>✅ Sesión de administración iniciada.</span>
-        <button type="button" class="btn ghost small" id="btnSalirAdmin">Salir</button>
-      </div>
-      <div class="card">
-        <h2>Añadir alumno/a expulsado</h2>
-        <form id="formAlumno" novalidate>
-          <div class="grid2">
-            <label>Alumno/a <input name="alumno" maxlength="100" placeholder="Nombre y apellidos"></label>
-            <label>Grupo <input name="grupo" maxlength="40" placeholder="Ej. 3º ESO B"></label>
-            <label>Desde <input type="date" name="fechaInicio"></label>
-            <label>Hasta <input type="date" name="fechaFin"></label>
-          </div>
-          <button type="submit" class="btn">Añadir alumno/a</button>
-        </form>
-      </div>
-      <div class="card">
-        <h2>Alumnado registrado</h2>
-        <ul class="lista-admin" id="adminAlumnos"></ul>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- Dejar / editar material de guardia -->
@@ -381,36 +300,13 @@
   <div class="dlg-body">
     <dl class="detalle-meta" id="verMeta"></dl>
     <div class="detalle-txt" id="verTxt"></div>
+    <div class="ver-adj" id="verAdj" hidden></div>
     <div class="actions">
       <button type="button" class="btn" data-close>Cerrar</button>
       <button type="button" class="btn ghost" id="verEditar" hidden>✎ Editar</button>
       <button type="button" class="btn danger" id="verBorrar" hidden>Borrar</button>
     </div>
   </div>
-</dialog>
-
-<!-- Tareas para alumno expulsado -->
-<dialog id="dlgTarea">
-  <form id="formTarea" novalidate>
-    <div class="dlg-head">
-      <h2 id="tTitulo">Añadir tareas</h2>
-      <p id="tAlumno"></p>
-    </div>
-    <div class="dlg-body">
-      <input type="hidden" name="alumnoId">
-      <input type="hidden" name="editId">
-      <label>Tu nombre <input name="docente" maxlength="80" placeholder="Nombre y apellidos"></label>
-      <label>Materia <input name="materia" maxlength="60" list="listaMaterias" placeholder="Ej. Lengua"></label>
-      <label>Tareas para hacer en casa
-        <textarea name="tareas" maxlength="5000" placeholder="Ejercicios, páginas, enlaces, cuándo y cómo entregarlo…"></textarea>
-      </label>
-      <div class="actions">
-        <button type="submit" class="btn" id="btnTareaGuardar">Guardar tareas</button>
-        <button type="button" class="btn ghost" id="btnTareaCancelar">Cancelar</button>
-      </div>
-      <p class="borrador-info" id="tBorradorInfo" hidden>✓ Borrador guardado en este dispositivo</p>
-    </div>
-  </form>
 </dialog>
 
 <!-- Clave del claustro -->
@@ -432,6 +328,10 @@
 // URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo demostración.
 const API_URL = 'https://script.google.com/macros/s/AKfycbxHNSW9GkYPvbZ6DkhjPT7jwG7tQMceZ2TFvwZTDiX_moTJ5nmTLc2j513Pyu6FKYZ-/exec';
 const NOMBRE_CENTRO = 'IES Julio Rodríguez';
+const MAX_MB_ADJUNTO = 10;   // igual que en Code.gs
+const MAX_ADJUNTOS = 5;      // documentos por tarea
+const EXT_BLOQUEADAS = ['exe', 'msi', 'bat', 'cmd', 'com', 'scr', 'pif', 'vbs', 'vbe', 'js', 'jse', 'wsf', 'ps1',
+  'sh', 'jar', 'apk', 'dll', 'lnk', 'reg', 'hta', 'html', 'htm', 'php'];
 
 const SESIONES = [
   { id: '1', nombre: '1ª', horario: '8:15 – 9:15',   ini: '08:15', fin: '09:15' },
@@ -490,11 +390,8 @@ function toast(msg, err = false) {
 }
 
 /* ============================ API ============================== */
-let adminPw = null;
-
 async function api(action, payload = {}) {
   const body = { action, ...payload, clave: store.get('claveClaustro') || '' };
-  if (adminPw && !body.password) body.password = adminPw;
   let res;
   if (!API_URL) res = mockApi(body);
   else {
@@ -518,65 +415,53 @@ function pedirClave() {
 }
 
 /* ===================== MODO DEMOSTRACIÓN ======================= */
+const demoArchivos = {}; // en memoria: se pierden al recargar
 function mockApi(req) {
-  const db = JSON.parse(store.get('demoDB2') || '{"guardias":[],"alumnos":[],"tareas":[]}');
-  const save = () => store.set('demoDB2', JSON.stringify(db));
+  let db; try { db = JSON.parse(store.get('demoDB3') || '{"guardias":[]}'); } catch (e) { db = { guardias: [] }; }
+  const save = () => store.set('demoDB3', JSON.stringify(db));
   const uid = () => Math.random().toString(36).slice(2, 10);
   const ahora = () => { const d = new Date(); return `${isoDe(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-  const esAdmin = req.password === 'admin';
-  const admin = () => { if (!esAdmin) throw new Error('Contraseña de administración incorrecta.'); };
   const txt = (v, c) => { const s = String(v || '').trim(); if (!s) throw new Error('Falta ' + c + '.'); return s; };
-  const pub = o => { const c = { ...o }; delete c.token; return c; };
-  const borrar = (lista, id) => {
-    const r = db[lista].find(x => x.id === id);
-    if (!r) throw new Error('Ese registro ya no existe.');
-    db[lista] = db[lista].filter(x => x.id !== id);
-  };
+  const adjuntos = l => (l || []).map(a => { const f = demoArchivos[a.id || a]; if (!f) throw new Error('Uno de los documentos ya no está disponible.'); return { id: f.id, nombre: f.nombre, tipo: f.tipo, tamano: f.tamano }; });
+  const tareas = (v, adj, c) => (!String(v || '').trim() && adj.length) ? '' : txt(v, c);
   try {
     let data;
     switch (req.action) {
-      case 'checkAdmin': admin(); data = true; break;
-      case 'getGuardias': data = db.guardias.filter(g => g.fecha === req.fecha).map(pub); break;
-      case 'addGuardia': {
-        if (!esLectivo(req.fecha)) throw new Error('Solo se pueden registrar días de lunes a viernes.');
-        const r = { id: uid(), token: uid(), creado: ahora(), fecha: req.fecha, sesion: req.sesion, docente: txt(req.docente, 'tu nombre'),
-          materia: txt(req.materia, 'la materia'), grupo: txt(req.grupo, 'el grupo'), aula: txt(req.aula, 'el aula'), tareas: txt(req.tareas, 'el material') };
-        db.guardias.push(r); data = { id: r.id, token: r.token }; break;
-      }
+      case 'getGuardias': data = db.guardias.filter(g => g.fecha === req.fecha).sort((a, b) => a.sesion - b.sesion); break;
       case 'addGuardias': {
         const docente = txt(req.docente, 'tu nombre'), materia = txt(req.materia, 'la materia');
-        if (!req.items || !req.items.length) throw new Error('Elige al menos un día y una hora.');
+        if (!req.items || !req.items.length) throw new Error('Elige al menos una hora.');
         data = req.items.map(it => {
           if (!esLectivo(it.fecha)) throw new Error('Solo se pueden registrar días de lunes a viernes.');
-          const r = { id: uid(), token: uid(), creado: ahora(), fecha: it.fecha, sesion: it.sesion, docente, materia,
-            grupo: txt(it.grupo, 'el grupo'), aula: txt(it.aula, 'el aula'), tareas: txt(it.tareas, 'las tareas') };
-          db.guardias.push(r); return { id: r.id, token: r.token };
+          const adj = adjuntos(it.adjuntos);
+          const r = { id: uid(), creado: ahora(), fecha: it.fecha, sesion: it.sesion, docente, materia, grupo: txt(it.grupo, 'el grupo'),
+            aula: txt(it.aula, 'el aula'), tareas: tareas(it.tareas, adj, 'las tareas'), adjuntos: adj };
+          db.guardias.push(r); return { id: r.id };
         });
         break;
       }
-      case 'updateGuardia': case 'updateTareaExp': {
-        const lista = req.action === 'updateGuardia' ? 'guardias' : 'tareas';
-        const r = db[lista].find(x => x.id === req.id);
+      case 'updateGuardia': {
+        const r = db.guardias.find(x => x.id === req.id);
         if (!r) throw new Error('Ese registro ya no existe.');
-        ['sesion', 'docente', 'materia', 'grupo', 'aula', 'tareas'].forEach(k => { if (req[k] !== undefined && (lista === 'guardias' || ['docente', 'materia', 'tareas'].includes(k))) r[k] = txt(req[k], k); });
+        const adj = adjuntos(req.adjuntos);
+        Object.assign(r, { sesion: req.sesion, docente: txt(req.docente, 'tu nombre'), materia: txt(req.materia, 'la materia'),
+          grupo: txt(req.grupo, 'el grupo'), aula: txt(req.aula, 'el aula'), tareas: tareas(req.tareas, adj, 'las tareas'), adjuntos: adj });
         data = true; break;
       }
-      case 'deleteGuardia': borrar('guardias', req.id); data = true; break;
-      case 'getExpulsados': data = { alumnos: db.alumnos, tareas: db.tareas.map(pub) }; break;
-      case 'addAlumno':
-        admin();
-        if (req.fechaFin < req.fechaInicio) throw new Error('La fecha de fin no puede ser anterior a la de inicio.');
-        db.alumnos.push({ id: uid(), creado: ahora(), alumno: txt(req.alumno, 'el nombre del alumno/a'), grupo: txt(req.grupo, 'el grupo'),
-          fechaInicio: txt(req.fechaInicio, 'la fecha de inicio'), fechaFin: txt(req.fechaFin, 'la fecha de fin') });
-        data = true; break;
-      case 'deleteAlumno': admin(); db.alumnos = db.alumnos.filter(a => a.id !== req.id); db.tareas = db.tareas.filter(t => t.alumnoId !== req.id); data = true; break;
-      case 'addTareaExp': {
-        const a = db.alumnos.find(x => x.id === req.alumnoId); if (!a) throw new Error('El alumno/a ya no existe.');
-        const r = { id: uid(), token: uid(), creado: ahora(), alumnoId: a.id, alumno: a.alumno, docente: txt(req.docente, 'tu nombre'),
-          materia: txt(req.materia, 'la materia'), tareas: txt(req.tareas, 'las tareas') };
-        db.tareas.push(r); data = { id: r.id, token: r.token }; break;
+      case 'deleteGuardia':
+        if (!db.guardias.some(x => x.id === req.id)) throw new Error('Ese registro ya no existe.');
+        db.guardias = db.guardias.filter(x => x.id !== req.id); data = true; break;
+      case 'subirAdjunto': {
+        const datos = String(req.datos || '').replace(/^data:[^,]*,/, '');
+        const tamano = Math.floor(datos.length * 3 / 4) - (datos.endsWith('==') ? 2 : datos.endsWith('=') ? 1 : 0);
+        const f = { id: 'demo' + uid(), nombre: req.nombre, tipo: req.tipo || 'application/octet-stream', tamano, datos };
+        demoArchivos[f.id] = f; data = { id: f.id, nombre: f.nombre, tipo: f.tipo, tamano }; break;
       }
-      case 'deleteTareaExp': borrar('tareas', req.id); data = true; break;
+      case 'getAdjunto': {
+        const f = demoArchivos[req.id];
+        if (!f) throw new Error('Este documento ya no está disponible (en modo demostración se pierden al recargar).');
+        data = { ...f }; break;
+      }
       default: throw new Error('Acción no válida.');
     }
     save();
@@ -584,19 +469,6 @@ function mockApi(req) {
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
-/* ========================= NAVEGACIÓN ========================== */
-let tabActual = 'guardias';
-$$('nav.tabs button').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
-$('#btnAdminTop').addEventListener('click', () => irA(tabActual === 'admin' ? 'guardias' : 'admin'));
-function irA(tab) {
-  tabActual = tab;
-  $$('nav.tabs button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
-  $('#btnAdminTop').classList.toggle('on', tab === 'admin');
-  ['guardias', 'expulsados', 'admin'].forEach(t => $('#tab-' + t).hidden = t !== tab);
-  if (tab === 'guardias') cargarDia();
-  if (tab === 'expulsados') cargarExpulsados();
-  if (tab === 'admin') renderAdmin();
-}
 $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
 /* =================== GUARDIAS: VISTA DEL DÍA =================== */
@@ -653,8 +525,8 @@ function renderDia(cargando = false) {
             <span class="mat-main">
               <span class="mat-top"><span class="mat-nom">${esc(g.materia || 'Sin materia')}</span><span class="mat-doc">${esc(g.docente)}</span></span>
               <span class="mat-info"><span>${esc(g.grupo)}</span><span>${esc(aulaTxt(g.aula))}</span></span>
-              <span class="mat-txt">${esc(g.tareas)}</span>
-              <span class="mat-ver">Ver material ›</span>
+              <span class="mat-txt">${esc(g.tareas || 'Ver los documentos adjuntos.')}</span>
+              <span class="mat-top"><span class="mat-ver">Ver material ›</span>${(g.adjuntos || []).length ? `<span class="mat-adj" title="Documentos adjuntos">📎 ${g.adjuntos.length}</span>` : ''}</span>
             </span>
           </button>`).join('')}</div>`
           : `<p class="sin">${cargando ? '' : 'Sin material'}</p>`}
@@ -680,10 +552,94 @@ $('#horas').addEventListener('click', e => {
 
 // ------- Dejar / editar material (una o varias horas del día elegido) -------
 const BORRADOR_G = 'borradorGuardia';
-let fa = null; // estado del formulario: { modo, editId, dias, horas:Set, bloques:{ses:{grupo,aula,tareas}} }
+let fa = null; // estado del formulario: { modo, editId, dias, horas:Set, bloques:{ses:{grupo,aula,tareas,adjuntos}}, subiendo:{} }
 
 function hayTexto(st) {
-  return !!st && Object.values(st.bloques || {}).some(b => (b.grupo || b.aula || b.tareas || '').trim());
+  return !!st && Object.values(st.bloques || {}).some(b => (b.grupo || b.aula || b.tareas || '').trim() || (b.adjuntos || []).length);
+}
+
+/* ---- Documentos adjuntos ---- */
+const extension = n => ((String(n).match(/\.([a-z0-9]+)$/i) || [])[1] || '').toLowerCase();
+function iconoArchivo(n) {
+  const e = extension(n);
+  if (e === 'pdf') return '📄';
+  if (['doc', 'docx', 'odt', 'rtf', 'txt'].includes(e)) return '📝';
+  if (['xls', 'xlsx', 'ods', 'csv'].includes(e)) return '📊';
+  if (['ppt', 'pptx', 'odp', 'key'].includes(e)) return '📽️';
+  if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'bmp', 'svg'].includes(e)) return '🖼️';
+  if (['mp3', 'wav', 'ogg', 'm4a'].includes(e)) return '🎵';
+  if (['mp4', 'mov', 'avi', 'webm'].includes(e)) return '🎬';
+  if (['zip', 'rar', '7z'].includes(e)) return '🗜️';
+  return '📎';
+}
+function fmtTam(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1000 * 1024) return Math.round(b / 1024) + ' KB';
+  return (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+}
+function htmlAdjuntos(ses) {
+  const b = fa.bloques[ses] || {};
+  const subidos = (b.adjuntos || []).map(a => `<div class="adj-item"><span class="ico">${iconoArchivo(a.nombre)}</span>
+      <span class="nom" title="${esc(a.nombre)}">${esc(a.nombre)}</span><span class="tam">${fmtTam(a.tamano)}</span>
+      <button type="button" class="quitar-adj" data-quitar-adj="${esc(a.id)}" data-ses="${ses}" aria-label="Quitar ${esc(a.nombre)}">×</button></div>`);
+  const pendientes = Object.entries(fa.subiendo).filter(([, p]) => p.ses === ses).map(([k, p]) => `<div class="adj-item ${p.error ? 'error' : 'subiendo'}">
+      <span class="ico">${p.error ? '⚠️' : '⏳'}</span><span class="nom" title="${esc(p.nombre)}">${esc(p.nombre)}</span>
+      <span class="tam">${p.error ? esc(p.error) : fmtTam(p.tamano) + ' · subiendo…'}</span>
+      ${p.error ? `<button type="button" class="quitar-adj" data-quitar-pend="${k}" aria-label="Quitar aviso">×</button>` : ''}</div>`);
+  const total = (b.adjuntos || []).length + Object.values(fa.subiendo).filter(p => p.ses === ses && !p.error).length;
+  return `<div class="adj-lista">${subidos.join('')}${pendientes.join('')}</div>
+    <label class="adj-add ${total >= MAX_ADJUNTOS ? 'lleno' : ''}">📎 Adjuntar documentos<input type="file" multiple data-subir="${ses}" aria-label="Adjuntar documentos a la ${sesion(ses).nombre} hora"></label>
+    <small class="ayuda">Opcional. Hasta ${MAX_ADJUNTOS} archivos de ${MAX_MB_ADJUNTO} MB: PDF, Word, fotos, presentaciones…</small>`;
+}
+function pintarAdjuntos(ses) {
+  const caja = $(`#addBloques .bloque[data-ses="${ses}"] .adj`);
+  if (caja) caja.innerHTML = htmlAdjuntos(ses);
+}
+const leerBase64 = archivo => new Promise((ok, ko) => {
+  const r = new FileReader();
+  r.onload = () => ok(String(r.result).replace(/^data:[^,]*,/, ''));
+  r.onerror = () => ko(new Error('No se ha podido leer el archivo.'));
+  r.readAsDataURL(archivo);
+});
+async function subirArchivos(ses, archivos) {
+  const estado = fa; // por si se cierra el formulario mientras sube
+  const b = estado.bloques[ses] || (estado.bloques[ses] = {});
+  for (const archivo of archivos) {
+    const clave = 'p' + Math.random().toString(36).slice(2);
+    const ocupados = (b.adjuntos || []).length + Object.values(estado.subiendo).filter(p => p.ses === ses && !p.error).length;
+    let problema = '';
+    if (ocupados >= MAX_ADJUNTOS) problema = `Máximo ${MAX_ADJUNTOS} documentos por hora`;
+    else if (EXT_BLOQUEADAS.includes(extension(archivo.name))) problema = `No se admiten archivos .${extension(archivo.name)}`;
+    else if (archivo.size > MAX_MB_ADJUNTO * 1024 * 1024) problema = `Supera los ${MAX_MB_ADJUNTO} MB`;
+    else if (!archivo.size) problema = 'El archivo está vacío';
+    estado.subiendo[clave] = { ses, nombre: archivo.name, tamano: archivo.size, error: problema };
+    if (estado === fa) pintarAdjuntos(ses);
+    if (problema) continue;
+    try {
+      const datos = await leerBase64(archivo);
+      const info = await api('subirAdjunto', { nombre: archivo.name, tipo: archivo.type, datos });
+      delete estado.subiendo[clave];
+      (b.adjuntos || (b.adjuntos = [])).push(info);
+    } catch (err) {
+      estado.subiendo[clave].error = err.message.replace(/\.$/, '');
+    }
+    if (estado === fa) { pintarAdjuntos(ses); guardarBorrador(); }
+  }
+}
+async function descargarAdjunto(id, btn) {
+  const texto = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Descargando…';
+  try {
+    const a = await api('getAdjunto', { id });
+    const bin = atob(a.datos);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: a.tipo || 'application/octet-stream' }));
+    const enlace = document.createElement('a');
+    enlace.href = url; enlace.download = a.nombre; document.body.appendChild(enlace); enlace.click(); enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; btn.textContent = texto; }
 }
 function leerFormAdd() { // pasa lo escrito al estado
   const f = $('#formAdd');
@@ -713,7 +669,7 @@ function pintarAdd() {
     const b = fa.bloques[s.id] || {};
     return `<div class="bloque" data-ses="${s.id}">
       <div class="bloque-head"><b>${s.nombre} hora</b><span>${s.horario}</span>
-        ${sel.length > 1 && !edit ? `<button type="button" class="copiar" data-copiar="${s.id}">Copiar tareas a las demás horas</button>` : ''}</div>
+        ${sel.length > 1 && !edit ? `<button type="button" class="copiar" data-copiar="${s.id}">Copiar a las demás horas</button>` : ''}</div>
       <div class="grid2">
         <label>Grupo <input data-k="grupo" maxlength="40" placeholder="Ej. 2º ESO A" value="${esc(b.grupo || '')}"></label>
         <label>Aula <input data-k="aula" maxlength="40" placeholder="Ej. 12" value="${esc(b.aula || '')}"></label>
@@ -721,6 +677,7 @@ function pintarAdd() {
       <label>¿Qué tienen que hacer los alumnos?
         <textarea data-k="tareas" maxlength="5000" placeholder="Ej.: Libro pág. 45, ejercicios 1 a 6. El material está en la mesa del profesor.">${esc(b.tareas || '')}</textarea>
       </label>
+      <div class="adj">${htmlAdjuntos(s.id)}</div>
     </div>`;
   }).join('') || '<p class="vacio">Marca al menos una hora.</p>';
   // botón guardar
@@ -732,7 +689,7 @@ function abrirAdd(idSesion) {
   const f = $('#formAdd');
   let previo = null;
   try { previo = JSON.parse(store.get(BORRADOR_G) || 'null'); } catch (e) {}
-  fa = { modo: 'nuevo', dias: [fechaActual], horas: new Set([idSesion]), bloques: {} };
+  fa = { modo: 'nuevo', dias: [fechaActual], horas: new Set([idSesion]), bloques: {}, subiendo: {} };
   if (hayTexto(previo)) { // recuperar borrador
     fa.horas = new Set([...(previo.horas || []), idSesion]);
     fa.bloques = previo.bloques || {};
@@ -752,7 +709,7 @@ function abrirAdd(idSesion) {
 function abrirEditar(g) {
   const f = $('#formAdd');
   fa = { modo: 'editar', editId: g.id, dias: [g.fecha || fechaActual], horas: new Set([String(g.sesion)]),
-    bloques: { [String(g.sesion)]: { grupo: g.grupo, aula: g.aula, tareas: g.tareas } } };
+    bloques: { [String(g.sesion)]: { grupo: g.grupo, aula: g.aula, tareas: g.tareas, adjuntos: (g.adjuntos || []).slice() } }, subiendo: {} };
   f.docente.value = g.docente; f.materia.value = g.materia;
   $('#addTitulo').textContent = 'Editar material';
   $('#addContexto').textContent = largo(g.fecha || fechaActual);
@@ -761,7 +718,14 @@ function abrirEditar(g) {
   $('#dlgAdd').showModal();
 }
 
-$('#formAdd').addEventListener('input', guardarBorrador);
+$('#formAdd').addEventListener('input', e => { if (!e.target.dataset.subir) guardarBorrador(); });
+$('#formAdd').addEventListener('change', e => {
+  const ses = e.target.dataset.subir;
+  if (!ses || !e.target.files.length) return;
+  leerFormAdd();
+  subirArchivos(ses, [...e.target.files]);
+  e.target.value = '';
+});
 $('#formAdd').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.hora) {
@@ -772,22 +736,33 @@ $('#formAdd').addEventListener('click', e => {
       fa.bloques[id] = fa.bloques[anterior]; fa.horas = new Set([id]);
     } else if (fa.horas.has(id)) {
       const b = fa.bloques[id] || {};
-      if ((b.grupo || b.aula || b.tareas || '').trim() && !confirm(`¿Quitar la ${sesion(id).nombre} hora y lo que has escrito en ella?`)) return;
+      if (((b.grupo || b.aula || b.tareas || '').trim() || (b.adjuntos || []).length) && !confirm(`¿Quitar la ${sesion(id).nombre} hora y lo que has escrito en ella?`)) return;
+      Object.keys(fa.subiendo).forEach(k => { if (fa.subiendo[k].ses === id) delete fa.subiendo[k]; });
       fa.horas.delete(id); delete fa.bloques[id];
     } else fa.horas.add(id);
     pintarAdd(); guardarBorrador();
+  } else if (t.dataset.quitarAdj) {
+    const b = fa.bloques[t.dataset.ses];
+    b.adjuntos = (b.adjuntos || []).filter(a => a.id !== t.dataset.quitarAdj);
+    pintarAdjuntos(t.dataset.ses); guardarBorrador();
+  } else if (t.dataset.quitarPend) {
+    const p = fa.subiendo[t.dataset.quitarPend]; delete fa.subiendo[t.dataset.quitarPend]; if (p) pintarAdjuntos(p.ses);
   } else if (t.dataset.copiar) {
     leerFormAdd();
-    const txt = (fa.bloques[t.dataset.copiar] || {}).tareas || '';
-    if (!txt.trim()) return toast('Escribe primero las tareas de esta hora.', true);
+    const origen = fa.bloques[t.dataset.copiar] || {};
+    const txt = origen.tareas || '', adj = origen.adjuntos || [];
+    if (!txt.trim() && !adj.length) return toast('Escribe primero las tareas de esta hora o adjunta un documento.', true);
     let n = 0;
     fa.horas.forEach(id => {
       if (id === t.dataset.copiar) return;
       const b = fa.bloques[id] || (fa.bloques[id] = {});
-      if (!(b.tareas || '').trim()) { b.tareas = txt; n++; }
+      let copiado = false;
+      if (txt.trim() && !(b.tareas || '').trim()) { b.tareas = txt; copiado = true; }
+      if (adj.length && !(b.adjuntos || []).length) { b.adjuntos = adj.map(a => ({ ...a })); copiado = true; }
+      if (copiado) n++;
     });
     pintarAdd(); guardarBorrador();
-    toast(n ? `Tareas copiadas a ${n} ${n === 1 ? 'hora' : 'horas'}` : 'Las demás horas ya tienen tareas escritas.');
+    toast(n ? `Copiado a ${n} ${n === 1 ? 'hora' : 'horas'}` : 'Las demás horas ya tienen tareas escritas.');
   } else if (t.id === 'btnAddCancelar') {
     leerFormAdd();
     if (fa.modo === 'nuevo' && hayTexto(fa)) {
@@ -806,9 +781,12 @@ $('#formAdd').addEventListener('submit', async e => {
   if (!docente) { toast('Falta tu nombre.', true); return f.docente.focus(); }
   if (!materia) { toast('Falta la materia.', true); return f.materia.focus(); }
   if (!fa.horas.size) return toast('Marca al menos una hora.', true);
+  if (Object.values(fa.subiendo).some(p => !p.error)) return toast('Espera a que terminen de subirse los documentos.', true);
   for (const s of SESIONES.filter(s => fa.horas.has(s.id))) {
     const b = fa.bloques[s.id] || {};
-    const falta = [['grupo', 'el grupo'], ['aula', 'el aula'], ['tareas', 'qué tienen que hacer']].find(([k]) => !(b[k] || '').trim());
+    const conAdj = (b.adjuntos || []).length > 0;
+    const falta = [['grupo', 'el grupo'], ['aula', 'el aula'], ['tareas', 'qué tienen que hacer (o adjunta un documento)']]
+      .find(([k]) => !(b[k] || '').trim() && !(k === 'tareas' && conAdj));
     if (falta) {
       toast(`${s.nombre} hora: falta ${falta[1]}.`, true);
       return $(`#addBloques .bloque[data-ses="${s.id}"] [data-k="${falta[0]}"]`).focus();
@@ -820,13 +798,14 @@ $('#formAdd').addEventListener('submit', async e => {
     if (fa.modo === 'editar') {
       const id = [...fa.horas][0], b = fa.bloques[id];
       await api('updateGuardia', { id: fa.editId, sesion: id, docente, materia,
-        grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: b.tareas.trim() });
+        grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: (b.tareas || '').trim(), adjuntos: (b.adjuntos || []).map(a => a.id) });
       toast('✓ Cambios guardados');
     } else {
       const items = [];
       fa.dias.forEach(fecha => SESIONES.filter(s => fa.horas.has(s.id)).forEach(s => {
         const b = fa.bloques[s.id];
-        items.push({ fecha, sesion: s.id, grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: b.tareas.trim() });
+        items.push({ fecha, sesion: s.id, grupo: b.grupo.trim(), aula: b.aula.trim(), tareas: (b.tareas || '').trim(),
+          adjuntos: (b.adjuntos || []).map(a => a.id) });
       }));
       await api('addGuardias', { docente, materia, items });
       store.del(BORRADOR_G);
@@ -853,9 +832,20 @@ function abrirVer(id) {
   $('#verMeta').innerHTML = [['Profesor/a', g.docente], ['Grupo', g.grupo], ['Aula', g.aula]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#verTxt').textContent = g.tareas;
+  $('#verTxt').hidden = !g.tareas;
+  const adj = g.adjuntos || [];
+  $('#verAdj').hidden = !adj.length;
+  $('#verAdj').innerHTML = adj.length ? `<h3>Documentos adjuntos</h3>` + adj.map(a => `<div class="adj-item">
+      <span class="ico">${iconoArchivo(a.nombre)}</span><span class="nom" title="${esc(a.nombre)}">${esc(a.nombre)}</span>
+      <span class="tam">${fmtTam(a.tamano)}</span>
+      <button type="button" class="btn small" data-descargar="${esc(a.id)}">Descargar</button></div>`).join('') : '';
   $('#verBorrar').hidden = false; $('#verEditar').hidden = false;
   $('#dlgVer').showModal();
 }
+$('#verAdj').addEventListener('click', e => {
+  const b = e.target.closest('[data-descargar]');
+  if (b) descargarAdjunto(b.dataset.descargar, b);
+});
 $('#verEditar').addEventListener('click', () => {
   const g = guardias.find(x => x.id === verId); if (!g) return;
   $('#dlgVer').close(); abrirEditar(g);
@@ -870,132 +860,8 @@ $('#verBorrar').addEventListener('click', async () => {
 
 // Actualización automática cada minuto (para el profesorado de guardia)
 setInterval(() => {
-  if (tabActual === 'guardias' && document.visibilityState === 'visible' && !$$('dialog').some(d => d.open)) cargarDia(true);
+  if (document.visibilityState === 'visible' && !$$('dialog').some(d => d.open)) cargarDia(true);
 }, 60000);
-
-/* ========================= EXPULSADOS ========================== */
-let expData = { alumnos: [], tareas: [] };
-
-async function cargarExpulsados() {
-  const cont = $('#listaAlumnos');
-  cont.innerHTML = '<p class="muted">Cargando…</p>';
-  try { expData = await api('getExpulsados'); renderExpulsados(); if (tabActual === 'admin') renderAdmin(); }
-  catch (err) { cont.innerHTML = `<p style="color:var(--danger)">${esc(err.message)}</p>`; }
-}
-
-function estado(a) {
-  const h = hoyISO();
-  if (a.fechaFin && a.fechaFin < h) return ['fin', 'Finalizada'];
-  if (a.fechaInicio > h) return ['prox', 'Próxima'];
-  return ['curso', 'En curso'];
-}
-
-function renderExpulsados() {
-  const cont = $('#listaAlumnos');
-  const todos = $('#verTodos').checked;
-  const lista = expData.alumnos.filter(a => todos || estado(a)[0] !== 'fin');
-  if (!lista.length) {
-    cont.innerHTML = `<div class="card muted">${todos ? 'No hay alumnado registrado.' : 'Ahora mismo no hay expulsiones en curso ni próximas.'}</div>`;
-    return;
-  }
-  cont.innerHTML = lista.map(a => {
-    const [cls, txt] = estado(a);
-    const tareas = expData.tareas.filter(t => t.alumnoId === a.id);
-    const materias = [...new Set(tareas.map(t => t.materia))];
-    return `<article class="card alumno">
-      <div class="head">
-        <div class="persona">
-          <div class="avatar">${esc(iniciales(a.alumno))}</div>
-          <div><h3>${esc(a.alumno)}</h3><div class="periodo">Del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}</div></div>
-        </div>
-        <span class="pill">${esc(a.grupo)}</span>
-        <span class="badge ${cls}">${txt}</span>
-      </div>
-      ${materias.length
-        ? `<div class="chips">${materias.map(m => `<span class="chip" style="${estiloMateria(m)}">${esc(m)}</span>`).join('')}</div>
-           <details><summary>Ver las tareas (${tareas.length})</summary>
-           ${tareas.map(t => `<div class="tarea" style="${estiloMateria(t.materia)}">
-              <div class="t-head"><b>${esc(t.materia)}</b><span class="muted">${esc(t.docente)}</span>
-                <span style="margin-left:auto;display:flex;gap:10px"><button class="link-edit" data-edit-tarea="${esc(t.id)}">✎ Editar</button><button class="link-del" style="margin:0" data-del-tarea="${esc(t.id)}">Borrar</button></span></div>
-              <p>${esc(t.tareas)}</p></div>`).join('')}
-           </details>`
-        : '<p class="vacio">Todavía ninguna materia ha dejado tareas.</p>'}
-      <div class="actions">
-        <button class="btn small" data-add-tarea="${esc(a.id)}">+ Añadir tareas de mi materia</button>
-        <button class="btn ghost small" data-pdf-alumno="${esc(a.id)}"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>PDF de este alumno/a</button>
-      </div>
-    </article>`;
-  }).join('');
-}
-
-$('#verTodos').addEventListener('change', renderExpulsados);
-$('#btnRecargarExp').addEventListener('click', cargarExpulsados);
-
-$('#listaAlumnos').addEventListener('click', async e => {
-  const t = e.target.closest('button') || e.target;
-  if (t.dataset.addTarea || t.dataset.editTarea) {
-    const tarea = t.dataset.editTarea ? expData.tareas.find(x => x.id === t.dataset.editTarea) : null;
-    const a = expData.alumnos.find(x => x.id === (tarea ? tarea.alumnoId : t.dataset.addTarea));
-    const f = $('#formTarea');
-    f.reset();
-    f.alumnoId.value = a.id;
-    f.editId.value = tarea ? tarea.id : '';
-    $('#tTitulo').textContent = tarea ? 'Editar tareas' : 'Añadir tareas';
-    $('#tAlumno').textContent = `${a.alumno} · ${a.grupo} · del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}`;
-    let borrador = null;
-    if (!tarea) { try { borrador = JSON.parse(store.get('borradorTarea_' + a.id) || 'null'); } catch (e) {} }
-    f.docente.value = tarea ? tarea.docente : store.get('docente') || '';
-    f.materia.value = tarea ? tarea.materia : (borrador && borrador.materia) || store.get('materia') || '';
-    f.tareas.value = tarea ? tarea.tareas : (borrador && borrador.tareas) || '';
-    $('#tBorradorInfo').hidden = !borrador;
-    if (borrador) toast('Se ha recuperado lo que estabas escribiendo');
-    $('#btnTareaGuardar').textContent = tarea ? 'Guardar cambios' : 'Guardar tareas';
-    $('#dlgTarea').showModal();
-  } else if (t.dataset.pdfAlumno) {
-    pdfExpulsados([expData.alumnos.find(x => x.id === t.dataset.pdfAlumno)], t);
-  } else if (t.dataset.delTarea) {
-    if (!confirm('¿Borrar estas tareas?')) return;
-    try { await api('deleteTareaExp', { id: t.dataset.delTarea }); toast('Tareas borradas.'); cargarExpulsados(); }
-    catch (err) { toast(err.message, true); }
-  }
-});
-
-$('#formTarea').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const datos = { alumnoId: f.alumnoId.value, docente: f.docente.value.trim(), materia: f.materia.value.trim(), tareas: f.tareas.value.trim() };
-  if (!datos.docente || !datos.materia || !datos.tareas) return toast('Completa tu nombre, la materia y las tareas.', true);
-  const btn = $('#btnTareaGuardar'); btn.disabled = true;
-  try {
-    const editId = f.editId.value;
-    if (editId) {
-      await api('updateTareaExp', { ...datos, id: editId });
-    } else {
-      await api('addTareaExp', datos);
-      store.del('borradorTarea_' + datos.alumnoId);
-    }
-    store.set('docente', datos.docente); store.set('materia', datos.materia);
-    $('#dlgTarea').close(); toast(editId ? '✓ Cambios guardados' : '✓ Tareas guardadas'); cargarExpulsados();
-  } catch (err) { toast(err.message, true); }
-  finally { btn.disabled = false; }
-});
-
-// Borrador de tareas de expulsados
-$('#formTarea').addEventListener('input', () => {
-  const f = $('#formTarea');
-  if (f.editId.value) return;
-  const clave = 'borradorTarea_' + f.alumnoId.value;
-  if (f.tareas.value.trim()) { store.set(clave, JSON.stringify({ materia: f.materia.value, tareas: f.tareas.value })); $('#tBorradorInfo').hidden = false; }
-  else { store.del(clave); $('#tBorradorInfo').hidden = true; }
-});
-$('#btnTareaCancelar').addEventListener('click', () => {
-  const f = $('#formTarea');
-  if (!f.editId.value && f.tareas.value.trim()) {
-    if (!confirm('¿Descartar lo que has escrito?')) return;
-    store.del('borradorTarea_' + f.alumnoId.value);
-  }
-  $('#dlgTarea').close();
-});
 
 /* ============================ PDF ============================== */
 const PDF_LIBS = [
@@ -1017,7 +883,6 @@ function cargarPDF() {
 
 const C = { accent: [11, 110, 110], accentSoft: [226, 241, 240], ink: [27, 37, 48], muted: [91, 104, 118],
   line: [214, 221, 228], bg: [243, 245, 247] };
-const ESTADO_PDF = { curso: [[27, 107, 44], [226, 244, 229]], prox: [[138, 90, 0], [255, 243, 214]], fin: [[91, 104, 118], [236, 239, 242]] };
 const M = 14; // margen lateral (mm)
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 // Las fuentes estándar del PDF solo admiten Latin-1: se normalizan comillas, guiones y emojis.
@@ -1025,12 +890,6 @@ const pdfTxt = s => String(s ?? '').replace(/[“”«»]/g, '"').replace(/[‘�
   .replace(/…/g, '...').replace(/[•·]/g, '·').replace(/\r/g, '').replace(/[^\t\n\x20-\x7E\xA0-\xFF]/g, '');
 const celda = v => (v && typeof v === 'object') ? { ...v, content: pdfTxt(v.content) } : pdfTxt(v);
 const largoAnio = iso => { const s = fechaDe(iso).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
-const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
-function diasLectivos(ini, fin) {
-  let n = 0; const d = fechaDe(ini), f = fechaDe(fin);
-  while (d <= f) { if (d.getDay() % 6 !== 0) n++; d.setDate(d.getDate() + 1); }
-  return n;
-}
 
 function crearPDF(orientacion, titulo, derecha) {
   const doc = new window.jspdf.jsPDF({ orientation: orientacion, unit: 'mm', format: 'a4' });
@@ -1111,7 +970,9 @@ function pdfGuardias() {
       if (!items.length) {
         filas.push([hora, { content: 'Sin material registrado', colSpan: 5, styles: { textColor: C.muted, fontStyle: 'italic' } }].map(celda));
       } else items.forEach((g, i) => {
-        const fila = [celdaMateria(g.materia), g.docente, g.grupo, aulaTxt(g.aula), g.tareas];
+        const adj = (g.adjuntos || []).map(a => a.nombre);
+        const texto = [g.tareas, adj.length ? `Documentos adjuntos (descargar desde la app): ${adj.join(', ')}` : ''].filter(Boolean).join('\n\n');
+        const fila = [celdaMateria(g.materia), g.docente, g.grupo, aulaTxt(g.aula), texto];
         if (i === 0) fila.unshift(hora);
         filas.push(fila.map(celda));
       });
@@ -1154,142 +1015,11 @@ function pdfGuardias() {
 }
 $('#btnPdfDia').addEventListener('click', pdfGuardias);
 
-/* --- PDF de expulsados --- */
-function seccionAlumno(doc, a, y) {
-  const W = doc.internal.pageSize.getWidth();
-  const [cls, est] = estado(a);
-  const tareas = expData.tareas.filter(t => t.alumnoId === a.id);
-  const nMat = new Set(tareas.map(t => t.materia)).size;
-
-  doc.setFillColor(...C.bg); doc.roundedRect(M, y, W - 2 * M, 24, 2, 2, 'F');
-  doc.setFillColor(...C.accent); doc.rect(M, y, 1.6, 24, 'F');
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(...C.ink);
-  doc.text(pdfTxt(a.alumno), M + 6, y + 9.5);
-  // estado
-  const [fg, bg] = ESTADO_PDF[cls];
-  doc.setFontSize(8.5);
-  const pw = doc.getTextWidth(est) + 7;
-  doc.setFillColor(...bg); doc.roundedRect(W - M - 5 - pw, y + 4.6, pw, 6.4, 3.2, 3.2, 'F');
-  doc.setTextColor(...fg); doc.text(est, W - M - 5 - pw / 2, y + 9, { align: 'center' });
-  // datos
-  doc.setFontSize(9.5);
-  const campos = [['Grupo', a.grupo], ['Periodo', `del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)} (${diasLectivos(a.fechaInicio, a.fechaFin)} días lectivos)`],
-    ['Materias con tareas', String(nMat)]];
-  let x = M + 6;
-  campos.forEach(([k, v]) => {
-    doc.setFont('helvetica', 'normal'); doc.setTextColor(...C.muted); doc.text(pdfTxt(k + ': '), x, y + 17.5);
-    x += doc.getTextWidth(pdfTxt(k + ': '));
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(...C.ink); doc.text(pdfTxt(v), x, y + 17.5);
-    x += doc.getTextWidth(pdfTxt(v)) + 8;
-  });
-  y += 30;
-
-  if (!tareas.length) {
-    doc.setFont('helvetica', 'italic'); doc.setFontSize(10); doc.setTextColor(...C.muted);
-    doc.text('Todavía no hay tareas registradas para este alumno/a.', M, y + 4);
-    return y + 14;
-  }
-  doc.autoTable({
-    ...tablaBase(), startY: y,
-    head: [['Materia', 'Profesor/a', 'Tareas']],
-    body: tareas.map(t => [celdaMateria(t.materia), t.docente, t.tareas].map(celda)),
-    columnStyles: { 0: { cellWidth: 40 }, 1: { cellWidth: 38 }, 2: { cellWidth: 'auto' } }
-  });
-  return doc.lastAutoTable.finalY + 12;
-}
-
-function pdfExpulsados(lista, btn) {
-  if (!lista.length) return toast('No hay alumnado que incluir en el PDF.', true);
-  conBoton(btn, async () => {
-    if (lista.length === 1) { // ficha individual (para entregar al alumno/familia)
-      const a = lista[0];
-      const doc = crearPDF('portrait', 'Tareas para casa', a.grupo);
-      seccionAlumno(doc, a, 36);
-      cerrarPDF(doc, `tareas_${slug(a.alumno)}.pdf`);
-      return;
-    }
-    const doc = crearPDF('portrait', 'Tareas de alumnado expulsado', `A ${fmt(hoyISO())}`);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...C.ink);
-    doc.text('Resumen', M, 40);
-    doc.autoTable({
-      ...tablaBase(), startY: 44,
-      head: [['Alumno/a', 'Grupo', 'Periodo', 'Estado', 'Materias con tareas']],
-      body: lista.map(a => {
-        const [cls, est] = estado(a);
-        const mats = [...new Set(expData.tareas.filter(t => t.alumnoId === a.id).map(t => t.materia))];
-        return [{ content: a.alumno, styles: { fontStyle: 'bold' } }, a.grupo,
-          `${fmt(a.fechaInicio)} - ${fmt(a.fechaFin)}`,
-          { content: est, styles: { textColor: ESTADO_PDF[cls][0], fontStyle: 'bold' } },
-          mats.length ? mats.join(', ') : { content: 'Ninguna', styles: { textColor: C.muted, fontStyle: 'italic' } }].map(celda);
-      }),
-      columnStyles: { 0: { cellWidth: 46 }, 1: { cellWidth: 22 }, 2: { cellWidth: 45 }, 3: { cellWidth: 22 }, 4: { cellWidth: 'auto' } }
-    });
-    lista.forEach(a => { doc.addPage(); seccionAlumno(doc, a, 20); });
-    cerrarPDF(doc, `tareas_expulsados_${hoyISO()}.pdf`);
-  });
-}
-$('#btnPdfExp').addEventListener('click', () => {
-  const todos = $('#verTodos').checked;
-  pdfExpulsados(expData.alumnos.filter(a => todos || estado(a)[0] !== 'fin'), $('#btnPdfExp'));
-});
-
-/* ============================ ADMIN ============================ */
-function setAdmin(pw) {
-  adminPw = pw;
-  try { pw ? sessionStorage.setItem('adminPw', pw) : sessionStorage.removeItem('adminPw'); } catch (e) {}
-  $('#btnAdminTop .txt').textContent = pw ? 'Admin ✓' : 'Admin';
-  renderAdmin();
-}
-
-async function renderAdmin() {
-  $('#adminLogin').hidden = !!adminPw;
-  $('#adminPanel').hidden = !adminPw;
-  if (!adminPw) return;
-  const ul = $('#adminAlumnos');
-  if (!expData.alumnos.length) { try { expData = await api('getExpulsados'); } catch (e) {} }
-  ul.innerHTML = expData.alumnos.length ? expData.alumnos.map(a => {
-    const [cls, txt] = estado(a);
-    return `<li><span><b>${esc(a.alumno)}</b> · ${esc(a.grupo)} <span class="badge ${cls}">${txt}</span><br>
-      <small class="muted">Del ${fmt(a.fechaInicio)} al ${fmt(a.fechaFin)}</small></span>
-      <button class="btn danger small" data-del-alumno="${esc(a.id)}">Eliminar</button></li>`;
-  }).join('') : '<li class="muted">No hay alumnado registrado.</li>';
-}
-
-$('#formAdmin').addEventListener('submit', async e => {
-  e.preventDefault();
-  const pw = $('#adminPw').value;
-  try { await api('checkAdmin', { password: pw }); $('#adminPw').value = ''; setAdmin(pw); toast('Sesión de administración iniciada.'); }
-  catch (err) { toast(err.message, true); }
-});
-$('#btnSalirAdmin').addEventListener('click', () => { setAdmin(null); toast('Has salido de administración.'); });
-
-$('#formAlumno').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const datos = { alumno: f.alumno.value.trim(), grupo: f.grupo.value.trim(), fechaInicio: f.fechaInicio.value, fechaFin: f.fechaFin.value };
-  if (!datos.alumno || !datos.grupo || !datos.fechaInicio || !datos.fechaFin) return toast('Completa todos los campos.', true);
-  if (datos.fechaFin < datos.fechaInicio) return toast('La fecha de fin no puede ser anterior a la de inicio.', true);
-  try {
-    await api('addAlumno', datos); f.reset(); toast('✓ Alumno/a añadido');
-    expData = await api('getExpulsados'); renderAdmin();
-  } catch (err) { toast(err.message, true); }
-});
-
-$('#adminAlumnos').addEventListener('click', async e => {
-  const id = e.target.dataset.delAlumno; if (!id) return;
-  const a = expData.alumnos.find(x => x.id === id);
-  if (!confirm(`¿Eliminar a ${a.alumno} y todas sus tareas?`)) return;
-  try { await api('deleteAlumno', { id }); toast('Alumno/a eliminado.'); expData = await api('getExpulsados'); renderAdmin(); }
-  catch (err) { toast(err.message, true); }
-});
-
 /* ============================ INICIO =========================== */
 (function init() {
   $('#nombreCentro').textContent = NOMBRE_CENTRO;
   $('#demoBanner').hidden = !!API_URL;
   $('#listaMaterias').innerHTML = MATERIAS.map(m => `<option value="${esc(m)}">`).join('');
-  let pw = null; try { pw = sessionStorage.getItem('adminPw'); } catch (e) {}
-  if (pw) { adminPw = pw; $('#btnAdminTop .txt').textContent = 'Admin ✓'; }
   $('#logo').textContent = iniciales(NOMBRE_CENTRO.replace(/^IES\s+/i, ''));
   setFecha(proximoLectivo());
 })();
